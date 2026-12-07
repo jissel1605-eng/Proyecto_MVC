@@ -1,7 +1,7 @@
 <section class="fullCenter">
   <form class="grid" method="post" action="index.php?page=Sec_OperadorCrear">
     <section class="depth-1 row col-12 col-m-8 offset-m-2 col-xl-6 offset-xl-3">
-      <h1 class="col-12">Registrar Nuevo Operador</h1>
+      <h1 class="col-12">Registrar Nuevo Usuario</h1>
     </section>
 
     <section class="depth-1 py-5 row col-12 col-m-8 offset-m-2 col-xl-6 offset-xl-3">

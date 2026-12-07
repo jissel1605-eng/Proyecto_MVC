@@ -38,7 +38,7 @@ class Register extends PublicController
             if (!$this->hasErrors) {
                 try {
                     if (\Dao\Security\Security::newUsuario($this->txtEmail, $this->txtPswd, $this->txtUsername)) {
-                        \Utilities\Site::redirectToWithMsg("index.php?page=Sec_Login", "¡Cuenta de cliente creada! Ya puedes iniciar sesión.");
+                        \Utilities\Site::redirectToWithMsg("index.php?page=Sec_Login", "¡Cuenta creada! Ya puedes iniciar sesión.");
                     }
                 } catch (Exception $ex) {
                     $this->errorEmail = $ex->getMessage();

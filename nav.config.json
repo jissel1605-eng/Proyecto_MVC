@@ -35,7 +35,7 @@
     {
       "id": "Menu_Sec_OperadorCrear",
       "nav_url": "index.php?page=Sec_OperadorCrear",
-      "nav_label": "Nuevo Operador"
+      "nav_label": "Nuevo Usuario"
     }
   ]
 }
