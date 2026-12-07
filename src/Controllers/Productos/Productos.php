@@ -42,7 +42,11 @@ class Productos extends PrivateController
             "search" => htmlspecialchars($search, ENT_QUOTES, "UTF-8"),
             "total" => $total,
             "pagination" => Paging::getPagination(
-                $total, $itemsPerPage, $pageNum, $url, "Productos_Productos"
+                $total,
+                $itemsPerPage,
+                $pageNum,
+                $url,
+                "Productos_Productos"
             )
         );
         Renderer::render("productos/productos", $viewData);
