@@ -21,6 +21,21 @@
       "id": "Menu_Productos",
       "nav_url": "index.php?page=Productos_Productos",
       "nav_label": "Gestión de Productos"
+    },
+    {
+      "id": "Menu_Sec_UsuarioRoles",
+      "nav_url": "index.php?page=Sec_UsuarioRoles",
+      "nav_label": "Roles por Usuario"
+    },
+    {
+      "id": "Menu_Sec_RolFunciones",
+      "nav_url": "index.php?page=Sec_RolFunciones",
+      "nav_label": "Funciones por Rol"
+    },
+    {
+      "id": "Menu_Sec_OperadorCrear",
+      "nav_url": "index.php?page=Sec_OperadorCrear",
+      "nav_label": "Nuevo Operador"
     }
   ]
 }

@@ -16,6 +16,11 @@ class Producto extends PrivateController
         "DSP" => "Detalle del producto",
         "DEL" => "Eliminar producto"
     );
+    private $modeFeatures = array(
+        "INS" => "PRD_CREAR",
+        "UPD" => "PRD_EDITAR",
+        "DEL" => "PRD_ELIMINAR"
+    );
     private $data = array(
         "productId" => 0,
         "categoryId" => 0,
@@ -29,12 +34,29 @@ class Producto extends PrivateController
     private $errors = array();
     private $generalError = "";
 
+    private function hasModePermission(string $mode): bool
+    {
+        if (!isset($this->modeFeatures[$mode])) {
+            return true;
+        }
+        return $this->isFeatureAutorized($this->modeFeatures[$mode]);
+    }
+
     public function run(): void
     {
         $this->mode = isset($_GET["mode"]) ? $_GET["mode"] : "INS";
         if (!isset($this->modeTitles[$this->mode])) {
             $this->mode = "INS";
         }
+
+        if (!$this->hasModePermission($this->mode)) {
+            Site::redirectToWithMsg(
+                "index.php?page=Productos_Productos",
+                "No tiene permiso para realizar esta acción en productos."
+            );
+            return;
+        }
+
         if (empty($_SESSION["prd_xsrf"])) {
             $_SESSION["prd_xsrf"] = bin2hex(random_bytes(16));
         }
@@ -44,6 +66,7 @@ class Producto extends PrivateController
             $db = DaoProducts::getById($id);
             if (!$db) {
                 Site::redirectToWithMsg("index.php?page=Productos_Productos", "Producto no encontrado");
+                return;
             }
             $this->data = array_merge($this->data, $db);
         }
@@ -62,6 +85,11 @@ class Producto extends PrivateController
             return;
         }
 
+        if (!$this->hasModePermission($this->mode)) {
+            $this->generalError = "No tiene permiso para ejecutar esta operación.";
+            return;
+        }
+
         if ($this->mode === "DEL") {
             try {
                 DaoProducts::delete(intval($this->data["productId"]));
@@ -77,8 +105,15 @@ class Producto extends PrivateController
             return;
         }
 
-        foreach (array("categoryId", "productName", "productDescription", "productPrice",
-                       "productImgUrl", "productStock", "productStatus") as $field) {
+        foreach (array(
+            "categoryId",
+            "productName",
+            "productDescription",
+            "productPrice",
+            "productImgUrl",
+            "productStock",
+            "productStatus"
+        ) as $field) {
             $this->data[$field] = isset($_POST[$field]) ? trim($_POST[$field]) : "";
         }
         if (!$this->validate()) {
@@ -88,16 +123,25 @@ class Producto extends PrivateController
         try {
             if ($this->mode === "INS") {
                 DaoProducts::insert(
-                    $this->data["categoryId"], $this->data["productName"], $this->data["productDescription"],
-                    floatval($this->data["productPrice"]), $this->data["productImgUrl"],
-                    $this->data["productStock"], $this->data["productStatus"]
+                    $this->data["categoryId"],
+                    $this->data["productName"],
+                    $this->data["productDescription"],
+                    floatval($this->data["productPrice"]),
+                    $this->data["productImgUrl"],
+                    $this->data["productStock"],
+                    $this->data["productStatus"]
                 );
                 Site::redirectToWithMsg("index.php?page=Productos_Productos", "Producto creado");
             } else {
                 DaoProducts::update(
-                    $this->data["productId"], $this->data["categoryId"], $this->data["productName"],
-                    $this->data["productDescription"], floatval($this->data["productPrice"]),
-                    $this->data["productImgUrl"], $this->data["productStock"], $this->data["productStatus"]
+                    $this->data["productId"],
+                    $this->data["categoryId"],
+                    $this->data["productName"],
+                    $this->data["productDescription"],
+                    floatval($this->data["productPrice"]),
+                    $this->data["productImgUrl"],
+                    $this->data["productStock"],
+                    $this->data["productStatus"]
                 );
                 Site::redirectToWithMsg("index.php?page=Productos_Productos", "Producto actualizado");
             }
@@ -143,7 +187,7 @@ class Producto extends PrivateController
     private function renderView(): void
     {
         $esc = function ($v) {
-            return htmlspecialchars((string)$v, ENT_QUOTES, "UTF-8");
+            return htmlspecialchars((string) $v, ENT_QUOTES, "UTF-8");
         };
         $categorias = array();
         foreach (DaoProducts::getCategorias() as $cat) {

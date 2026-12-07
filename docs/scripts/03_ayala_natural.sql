@@ -32,14 +32,81 @@ INSERT INTO `products`
     (4, 'Sal de Epsom Dr Teal''s', 'Sin fragancia.',                 290.00, 'https://www.comerciosayala.com/storage/sites/1/media/b94d51a6efc6ce1f/original.jpg', 22, 'ACT'),
     (3, 'Raíz en trozos',      'Raíz seca en trozos, para preparar en té o cocimiento.', 120.00, 'https://www.comerciosayala.com/storage/sites/1/media/ab49e31f12e38eab/original.jpg', 35, 'ACT');
 
-INSERT IGNORE INTO `roles` (`rolescod`, `rolesdsc`, `rolesest`) VALUES ('ADMIN', 'Administrador', 'ACT');
 
+-- 1. Roles base del sistema
+INSERT IGNORE INTO `roles` (`rolescod`, `rolesdsc`, `rolesest`) VALUES
+    ('ADMIN', 'Administrador', 'ACT'),
+    ('OPERADOR', 'Rol Operador de Productos', 'ACT'),
+    ('CLIENTE', 'Cliente de la tienda', 'ACT');
+
+-- 2. Funciones
 INSERT IGNORE INTO `funciones` (`fncod`, `fndsc`, `fnest`, `fntyp`) VALUES
-    ('Controllers\\Productos\\Productos', 'Listado de productos', 'ACT', 'CTR'),
-    ('Controllers\\Productos\\Producto',  'Formulario de producto', 'ACT', 'CTR'),
-    ('Menu_Productos',                    'Menú Gestión de Productos', 'ACT', 'MNU');
+    ('Controllers\\Productos\\Productos',      'Listado de productos',                   'ACT', 'CTR'),
+    ('Controllers\\Productos\\Producto',       'Formulario de producto',                 'ACT', 'CTR'),
+    ('Menu_Productos',                         'Menú Gestión de Productos',              'ACT', 'MNU'),
+    ('Controllers\\Sec\\Usuarios',             'Listado y gestión de usuarios',          'ACT', 'CTR'),
+    ('Controllers\\Sec\\UsuarioRoles',         'Asignar o inactivar roles a un usuario', 'ACT', 'CTR'),
+    ('Controllers\\Sec\\Roles',                'Listado y gestión de roles',             'ACT', 'CTR'),
+    ('Controllers\\Sec\\RolFunciones',         'Asignar o inactivar funciones a un rol', 'ACT', 'CTR'),
+    ('Controllers\\Sec\\OperadorCrear',        'Crear usuario operador',                 'ACT', 'CTR'),
+    ('Menu_Sec_UsuarioRoles',                  'Menú Roles por Usuario',                 'ACT', 'MNU'),
+    ('Menu_Sec_RolFunciones',                  'Menú Funciones por Rol',                 'ACT', 'MNU'),
+    ('Menu_Sec_OperadorCrear',                 'Menú Nuevo Operador',                    'ACT', 'MNU'),
+    ('Menu_Seguridad',                         'Menú Administración de Seguridad',       'ACT', 'MNU'),
+    ('PRD_CREAR',                              'Crear producto',                         'ACT', 'ACT'),
+    ('PRD_EDITAR',                             'Editar producto',                        'ACT', 'ACT'),
+    ('PRD_ELIMINAR',                           'Eliminar producto',                      'ACT', 'ACT');
 
+-- Asegurar descripción
+INSERT INTO `funciones` (`fncod`, `fndsc`, `fnest`, `fntyp`) VALUES
+    ('Menu_Sec_UsuarioRoles',                  'Menú Roles por Usuario',                 'ACT', 'MNU'),
+    ('Menu_Sec_RolFunciones',                  'Menú Funciones por Rol',                 'ACT', 'MNU'),
+    ('Menu_Sec_OperadorCrear',                 'Menú Nuevo Operador',                    'ACT', 'MNU'),
+    ('Controllers\\Sec\\OperadorCrear',        'Crear usuario operador',                 'ACT', 'CTR'),
+    ('PRD_CREAR',                              'Crear producto',                         'ACT', 'ACT'),
+    ('PRD_EDITAR',                             'Editar producto',                        'ACT', 'ACT'),
+    ('PRD_ELIMINAR',                           'Eliminar producto',                      'ACT', 'ACT')
+ON DUPLICATE KEY UPDATE
+    `fndsc` = VALUES(`fndsc`),
+    `fnest` = VALUES(`fnest`),
+    `fntyp` = VALUES(`fntyp`);
+
+-- 3. Asignaciones base para ADMIN
 INSERT IGNORE INTO `funciones_roles` (`rolescod`, `fncod`, `fnrolest`, `fnexp`) VALUES
     ('ADMIN', 'Controllers\\Productos\\Productos', 'ACT', NULL),
     ('ADMIN', 'Controllers\\Productos\\Producto',  'ACT', NULL),
-    ('ADMIN', 'Menu_Productos',                    'ACT', NULL);
+    ('ADMIN', 'Menu_Productos',                    'ACT', NULL),
+    ('ADMIN', 'Controllers\\Sec\\Usuarios',        'ACT', NULL),
+    ('ADMIN', 'Controllers\\Sec\\UsuarioRoles',    'ACT', NULL),
+    ('ADMIN', 'Controllers\\Sec\\Roles',           'ACT', NULL),
+    ('ADMIN', 'Controllers\\Sec\\RolFunciones',    'ACT', NULL),
+    ('ADMIN', 'Controllers\\Sec\\OperadorCrear',   'ACT', NULL),
+    ('ADMIN', 'Menu_Sec_UsuarioRoles',             'ACT', NULL),
+    ('ADMIN', 'Menu_Sec_RolFunciones',             'ACT', NULL),
+    ('ADMIN', 'Menu_Sec_OperadorCrear',            'ACT', NULL),
+    ('ADMIN', 'Menu_Seguridad',                    'ACT', NULL),
+    ('ADMIN', 'PRD_CREAR',                         'ACT', NULL),
+    ('ADMIN', 'PRD_EDITAR',                        'ACT', NULL),
+    ('ADMIN', 'PRD_ELIMINAR',                      'ACT', NULL);
+
+INSERT INTO `funciones_roles` (`rolescod`, `fncod`, `fnrolest`, `fnexp`) VALUES
+    ('ADMIN', 'Controllers\\Productos\\Productos', 'ACT', '2099-12-31 23:59:59'),
+    ('ADMIN', 'Controllers\\Productos\\Producto',  'ACT', '2099-12-31 23:59:59'),
+    ('ADMIN', 'Controllers\\Sec\\OperadorCrear',   'ACT', '2099-12-31 23:59:59'),
+    ('ADMIN', 'Menu_Sec_UsuarioRoles',             'ACT', '2099-12-31 23:59:59'),
+    ('ADMIN', 'Menu_Sec_RolFunciones',             'ACT', '2099-12-31 23:59:59'),
+    ('ADMIN', 'Menu_Sec_OperadorCrear',            'ACT', '2099-12-31 23:59:59'),
+    ('ADMIN', 'PRD_CREAR',                         'ACT', '2099-12-31 23:59:59'),
+    ('ADMIN', 'PRD_EDITAR',                        'ACT', '2099-12-31 23:59:59'),
+    ('ADMIN', 'PRD_ELIMINAR',                      'ACT', '2099-12-31 23:59:59')
+ON DUPLICATE KEY UPDATE
+    `fnrolest` = VALUES(`fnrolest`),
+    `fnexp`    = VALUES(`fnexp`);
+
+-- 4. Asignaciones base para OPERADOR
+INSERT INTO `funciones_roles` (`rolescod`, `fncod`, `fnrolest`, `fnexp`) VALUES
+    ('OPERADOR', 'Menu_Productos',                    'ACT', '2099-12-31 23:59:59'),
+    ('OPERADOR', 'Controllers\\Productos\\Productos', 'ACT', '2099-12-31 23:59:59')
+ON DUPLICATE KEY UPDATE
+    `fnrolest` = VALUES(`fnrolest`),
+    `fnexp`    = VALUES(`fnexp`);

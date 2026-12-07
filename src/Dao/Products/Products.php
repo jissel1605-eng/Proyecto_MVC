@@ -42,7 +42,13 @@ class Products extends \Dao\Table
     }
 
     public static function insert(
-        $categoryId, $name, $description, $price, $imgUrl, $stock, $status
+        $categoryId,
+        $name,
+        $description,
+        $price,
+        $imgUrl,
+        $stock,
+        $status
     ) {
         $sql = "INSERT INTO products
                 (categoryId, productName, productDescription, productPrice, productImgUrl, productStock, productStatus)
@@ -59,7 +65,14 @@ class Products extends \Dao\Table
     }
 
     public static function update(
-        $productId, $categoryId, $name, $description, $price, $imgUrl, $stock, $status
+        $productId,
+        $categoryId,
+        $name,
+        $description,
+        $price,
+        $imgUrl,
+        $stock,
+        $status
     ) {
         $sql = "UPDATE products SET categoryId = :categoryId, productName = :name,
                 productDescription = :description, productPrice = :price,
