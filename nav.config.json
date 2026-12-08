@@ -14,7 +14,7 @@
   "private": [
     {
       "id": "Menu_PaymentCheckout",
-      "nav_url": "index.php?page=Checkout_Checkout",
+      "nav_url": "index.php?page=Checkout_Carretilla",
       "nav_label": "Carretilla de Compra"
     },
     {
