@@ -1,9 +1,79 @@
-.cart-actions {
+.carretilla-page button {
+  border-color: #536744;
+  background-color: #536744;
+  color: #fff;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.carretilla-page button:hover,
+.carretilla-page button:focus,
+.carretilla-page button:active {
+  border-color: #3e5032;
+  background-color: #3e5032;
+  box-shadow: 0 0 0 3px rgb(83 103 68 / 28%);
+  outline: 2px solid #536744;
+  outline-offset: 2px;
+}
+
+.carretilla-page > h1 {
+  margin: 0 0 1.5rem;
+}
+
+.carretilla-page > form:first-of-type {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 1.25rem;
+  margin: 0 0 1.75rem;
+}
+
+.carretilla-page > form:first-of-type select {
+  width: min(24rem, 100%);
+  min-height: 2.8rem;
+}
+
+.carretilla-page > form:first-of-type input[type="number"] {
+  width: 7rem;
+  min-height: 2.8rem;
+}
+
+.carretilla-page .WWList {
+  margin: 1.5rem 0 1.75rem;
+  overflow-x: auto;
+}
+
+.carretilla-page .WWList table {
+  border-spacing: 0 0.45rem;
+}
+
+.carretilla-page .WWList table th,
+.carretilla-page .WWList table td {
+  padding: 0.8rem 1rem;
+}
+
+.carretilla-page .WWList td form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.carretilla-page .WWList td input[type="number"] {
+  width: 6rem;
+  min-height: 2.7rem;
+}
+
+.carretilla-page > h2 {
+  margin: 1.5rem 0 1rem;
+}
+
+.cart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
 .cart-actions form {
@@ -47,4 +117,20 @@
   color: #333;
   font-weight: 700;
   text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .carretilla-page > form:first-of-type {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .carretilla-page > form:first-of-type select,
+  .carretilla-page > form:first-of-type input[type="number"] {
+    width: 100%;
+  }
+
+  .carretilla-page .WWList table {
+    min-width: 680px;
+  }
 }

@@ -1,4 +1,4 @@
-<section class="depth-1 px-4 py-4">
+<section class="carretilla-page depth-1 px-4 py-4">
     <h1>Carretilla de Compra</h1>
 
     <form method="post" action="index.php?page=Checkout_Carretilla">

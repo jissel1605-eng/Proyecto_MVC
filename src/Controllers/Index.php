@@ -33,11 +33,35 @@ class Index extends PublicController
             \Utilities\Security::isLogged()
             && \Utilities\Security::isInRol(
                 \Utilities\Security::getUserId(),
+                "ADMIN"
+            )
+        ) {
+            \Utilities\Site::addLink("public/css/inicio-admin.css");
+            \Views\Renderer::render("inicio-admin", array());
+            return;
+        }
+
+        if (
+            \Utilities\Security::isLogged()
+            && \Utilities\Security::isInRol(
+                \Utilities\Security::getUserId(),
+                "OPERADOR"
+            )
+        ) {
+            \Utilities\Site::addLink("public/css/inicio-operador.css");
+            \Views\Renderer::render("inicio-operador", array());
+            return;
+        }
+
+        if (
+            \Utilities\Security::isLogged()
+            && \Utilities\Security::isInRol(
+                \Utilities\Security::getUserId(),
                 "CLIENTE"
             )
         ) {
             \Utilities\Site::addLink("public/css/inicio-cliente.css");
-            \Views\Renderer::render("checkout/inicio-cliente", array());
+            \Views\Renderer::render("inicio-cliente", array());
             return;
         }
 

@@ -23,14 +23,14 @@
       "nav_label": "Carretilla de Compra"
     },
     {
-        "id": "Menu_Transacciones_Historial",
-        "nav_url": "index.php?page=Transacciones_Historial",
-        "nav_label": "Historial de Transacciones"
-    },
-    {
       "id": "Menu_Productos",
       "nav_url": "index.php?page=Productos_Productos",
       "nav_label": "Gestión de Productos"
+    },
+    {
+      "id": "Menu_Transacciones_Historial",
+      "nav_url": "index.php?page=Transacciones_Historial",
+      "nav_label": "Historial de Transacciones"
     },
     {
       "id": "Menu_Sec_UsuarioRoles",

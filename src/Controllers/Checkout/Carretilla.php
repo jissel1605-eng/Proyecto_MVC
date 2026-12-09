@@ -111,7 +111,7 @@ class Carretilla extends PublicController
             }
         }
 
-        Site::addLink("public/css/checkout.css");
+        Site::addLink("public/css/checkout.css?v=3");
         Renderer::render("checkout/carretilla", $viewData);
     }
 }

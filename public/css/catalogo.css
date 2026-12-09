@@ -34,6 +34,24 @@
   white-space: nowrap;
 }
 
+.catalogo button.primary {
+  border-color: #536744;
+  background-color: #536744;
+  color: #fff;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.catalogo button.primary:hover,
+.catalogo button.primary:focus,
+.catalogo button.primary:focus-visible,
+.catalogo button.primary:active {
+  border-color: #3e5032;
+  background-color: #3e5032;
+  box-shadow: 0 0 0 3px rgb(83 103 68 / 28%);
+  outline: 2px solid #536744;
+  outline-offset: 2px;
+}
+
 .catalogo-filters {
   display: flex;
   align-items: end;
@@ -62,7 +80,7 @@
 
 .catalogo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 1.25rem;
 }
 

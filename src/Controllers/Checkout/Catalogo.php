@@ -79,7 +79,7 @@ class Catalogo extends PrivateController
             );
         }
 
-        Site::addLink("public/css/catalogo.css");
+        Site::addLink("public/css/catalogo.css?v=4");
         Renderer::render("checkout/catalogo", array(
             "productos" => $products,
             "hayProductos" => count($products) > 0,
