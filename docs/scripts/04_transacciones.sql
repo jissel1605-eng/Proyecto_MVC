@@ -34,7 +34,7 @@ INSERT IGNORE INTO funciones
     (fncod, fndsc, fnest, fntyp)
 VALUES
     (
-        'Controllers\\Historial',
+        'Controllers\\Transacciones\\Historial',
         'Consultar historial de transacciones',
         'ACT',
         'CTR'
@@ -46,17 +46,6 @@ VALUES
         'MNU'
     );
 
--- Conservar los permisos existentes al mover el controlador a Controllers.
-INSERT IGNORE INTO funciones_roles
-    (rolescod, fncod, fnrolest, fnexp)
-SELECT
-    rolescod,
-    'Controllers\\Historial',
-    fnrolest,
-    fnexp
-FROM funciones_roles
-WHERE fncod = 'Controllers\\Transacciones\\Historial';
-
 
 -- Dar acceso al administrador
 
@@ -65,7 +54,7 @@ INSERT IGNORE INTO funciones_roles
 VALUES
     (
         'ADMIN',
-        'Controllers\\Historial',
+        'Controllers\\Transacciones\\Historial',
         'ACT',
         NULL
     ),
@@ -84,7 +73,7 @@ INSERT IGNORE INTO funciones_roles
 VALUES
     (
         'CLIENTE',
-        'Controllers\\Historial',
+        'Controllers\\Transacciones\\Historial',
         'ACT',
         NULL
     ),

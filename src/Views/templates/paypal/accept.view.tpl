@@ -14,7 +14,7 @@
         <p>El pago fue confirmado, pero no se pudo registrar la transacción.</p>
     {{endifnot transactionSaved}}
 
-    <a href="index.php?page=Historial">
+    <a href="index.php?page=Transacciones_Historial">
         Consultar historial de transacciones
     </a>
 
