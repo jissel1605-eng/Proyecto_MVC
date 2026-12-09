@@ -4,7 +4,7 @@
   <p><strong>Total:</strong> L {{total}}</p>
   <p><strong>Referencia:</strong> {{reference}}</p>
   <div class="checkout-result-actions">
-    <a href="index.php?page=Transacciones_Historial">Ver historial de compras</a>
+    <a href="index.php?page=Historial">Ver historial de compras</a>
     <a href="index.php?page=Checkout_Catalogo">Volver al catálogo</a>
   </div>
 </section>

@@ -29,7 +29,7 @@
     },
     {
       "id": "Menu_Transacciones_Historial",
-      "nav_url": "index.php?page=Transacciones_Historial",
+      "nav_url": "index.php?page=Historial",
       "nav_label": "Historial de Transacciones"
     },
     {

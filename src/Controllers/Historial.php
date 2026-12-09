@@ -1,8 +1,7 @@
 <?php
 
-namespace Controllers\Transacciones;
+namespace Controllers;
 
-use Controllers\PrivateController;
 use Dao\Transacciones\Transacciones as TransaccionesDao;
 use Utilities\Security;
 use Views\Renderer;

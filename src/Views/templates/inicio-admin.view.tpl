@@ -24,7 +24,7 @@
         <span class="inicio-admin__enlace">Abrir sección &rarr;</span>
       </a>
 
-      <a class="inicio-admin__tarjeta" href="index.php?page=Transacciones_Historial">
+      <a class="inicio-admin__tarjeta" href="index.php?page=Historial">
         <span class="inicio-admin__numero">02</span>
         <h3>Historial de transacciones</h3>
         <p>Consulta las compras registradas por los clientes.</p>
