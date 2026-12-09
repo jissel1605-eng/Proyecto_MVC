@@ -80,7 +80,7 @@ class Transacciones extends \Dao\Table
         return self::obtenerRegistros($sql, array());
     }
 
-    // Guardar una transacción confirmada por PayPal
+    // Guarda una transacción completada.
 
     public static function registrar(
         $usercod,
@@ -88,7 +88,8 @@ class Transacciones extends \Dao\Table
         $captureId,
         $total,
         $currency,
-        $status
+        $status,
+        $paymentMethod = 'PayPal'
     ): bool {
         $sql = "INSERT IGNORE INTO transacciones (
                     usercod,
@@ -107,7 +108,7 @@ class Transacciones extends \Dao\Table
                     :total,
                     :currency,
                     :status,
-                    'PayPal'
+                    :paymentMethod
                 );";
 
         return self::executeNonQuery(
@@ -118,8 +119,129 @@ class Transacciones extends \Dao\Table
                 "captureId" => $captureId,
                 "total" => $total,
                 "currency" => $currency,
-                "status" => $status
+                "status" => $status,
+                "paymentMethod" => $paymentMethod
             )
         );
+    }
+
+    public static function completarCompraSimulada(int $usercod): array
+    {
+        if ($usercod <= 0) {
+            throw new \InvalidArgumentException("La sesión de usuario no es válida.");
+        }
+
+        $conn = self::getConn();
+        $conn->beginTransaction();
+
+        try {
+            $lockCart = $conn->prepare(
+                "SELECT productId
+                 FROM carretilla
+                 WHERE usercod = :usercod
+                 FOR UPDATE;"
+            );
+            $lockCart->execute(array("usercod" => $usercod));
+            $lockCart->fetchAll(\PDO::FETCH_ASSOC);
+
+            $productos = \Dao\Cart\Cart::getCarretilla($usercod);
+            if (count($productos) === 0) {
+                throw new \RuntimeException("La carretilla está vacía.");
+            }
+
+            usort($productos, function ($left, $right) {
+                return (int) $left["productId"] <=> (int) $right["productId"];
+            });
+
+            $lockProduct = $conn->prepare(
+                "SELECT productStock, productStatus
+                 FROM products
+                 WHERE productId = :productId
+                 FOR UPDATE;"
+            );
+            foreach ($productos as $producto) {
+                $quantity = (int) $producto["crrctd"];
+                $lockProduct->execute(array(
+                    "productId" => (int) $producto["productId"]
+                ));
+                $stock = $lockProduct->fetch(\PDO::FETCH_ASSOC);
+                if (
+                    $quantity <= 0
+                    || !$stock
+                    || $stock["productStatus"] !== "ACT"
+                    || (int) $stock["productStock"] < $quantity
+                ) {
+                    throw new \RuntimeException(
+                        "No hay existencias suficientes. Revisa la carretilla e inténtalo de nuevo."
+                    );
+                }
+            }
+
+            $disponibles = \Dao\Cart\Cart::getProductosDisponibles();
+            $updateStock = $conn->prepare(
+                "UPDATE products
+                 SET productStock = productStock - :quantity
+                 WHERE productId = :productId
+                   AND productStatus = 'ACT'
+                   AND productStock >= :requiredQuantity;"
+            );
+            $totalCentavos = 0;
+
+            foreach ($productos as $producto) {
+                $productId = (int) $producto["productId"];
+                $quantity = (int) $producto["crrctd"];
+                if (
+                    !isset($disponibles[$productId])
+                    || (int) $disponibles[$productId]["productStock"] < 0
+                ) {
+                    throw new \RuntimeException(
+                        "No hay existencias suficientes. Revisa la carretilla e inténtalo de nuevo."
+                    );
+                }
+
+                $updateStock->execute(array(
+                    "quantity" => $quantity,
+                    "productId" => $productId,
+                    "requiredQuantity" => $quantity
+                ));
+                if ($updateStock->rowCount() !== 1) {
+                    throw new \RuntimeException(
+                        "No se pudo reservar el inventario. Inténtalo de nuevo."
+                    );
+                }
+
+                $totalCentavos += (int) round((float) $producto["crrprc"] * 100)
+                    * $quantity;
+            }
+
+            $reference = "SIM-" . strtoupper(bin2hex(random_bytes(10)));
+            $captureId = "SIM-CAP-" . strtoupper(bin2hex(random_bytes(10)));
+            $total = number_format($totalCentavos / 100, 2, ".", "");
+
+            if (!self::registrar(
+                $usercod,
+                $reference,
+                $captureId,
+                $total,
+                "HNL",
+                "COMPLETED",
+                "Simulado"
+            )) {
+                throw new \RuntimeException("No se pudo guardar la transacción.");
+            }
+
+            $deleteCart = $conn->prepare(
+                "DELETE FROM carretilla WHERE usercod = :usercod;"
+            );
+            $deleteCart->execute(array("usercod" => $usercod));
+
+            $conn->commit();
+            return array("reference" => $reference, "total" => $total);
+        } catch (\Throwable $ex) {
+            if ($conn->inTransaction()) {
+                $conn->rollBack();
+            }
+            throw $ex;
+        }
     }
 }

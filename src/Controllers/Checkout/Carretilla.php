@@ -85,6 +85,8 @@ class Carretilla extends PublicController
         );
         $viewData["hayProductos"] = count($viewData["productos"]) > 0;
         $viewData["xsrf"] = $_SESSION["cart_xsrf"];
+        $viewData["puedeComprar"] = !$anon
+            && Security::isInRol($usercod, "CLIENTE");
 
         foreach ($viewData["productos"] as &$producto) {
             $producto["xsrf"] = $_SESSION["cart_xsrf"];
@@ -109,6 +111,7 @@ class Carretilla extends PublicController
             }
         }
 
+        Site::addLink("public/css/checkout.css");
         Renderer::render("checkout/carretilla", $viewData);
     }
 }

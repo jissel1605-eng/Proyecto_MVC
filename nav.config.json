@@ -13,6 +13,11 @@
   ],
   "private": [
     {
+      "id": "Menu_Catalogo",
+      "nav_url": "index.php?page=Checkout_Catalogo",
+      "nav_label": "Catálogo de Productos"
+    },
+    {
       "id": "Menu_PaymentCheckout",
       "nav_url": "index.php?page=Checkout_Carretilla",
       "nav_label": "Carretilla de Compra"

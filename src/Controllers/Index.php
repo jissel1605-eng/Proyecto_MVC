@@ -29,6 +29,18 @@ class Index extends PublicController
      */
     public function run() :void
     {
+        if (
+            \Utilities\Security::isLogged()
+            && \Utilities\Security::isInRol(
+                \Utilities\Security::getUserId(),
+                "CLIENTE"
+            )
+        ) {
+            \Utilities\Site::addLink("public/css/inicio-cliente.css");
+            \Views\Renderer::render("checkout/inicio-cliente", array());
+            return;
+        }
+
         $viewData = array();
         \Views\Renderer::render("index", $viewData);
     }

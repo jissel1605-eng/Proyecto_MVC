@@ -82,6 +82,14 @@ class Historial extends PrivateController
                     )
                     : "",
 
+                "useremail" => $esAdministrador
+                    ? htmlspecialchars(
+                        $row["useremail"] ?? "",
+                        ENT_QUOTES,
+                        "UTF-8"
+                    )
+                    : "",
+
                 "transactionReference" => htmlspecialchars(
                     $row["transactionReference"],
                     ENT_QUOTES,

@@ -82,7 +82,22 @@
     <h2>Total de compra: L {{total}}</h2>
     {{endif hayProductos}}
 
-    <a href="index.php" class="link">
-        Seguir comprando
-    </a>
+    <div class="cart-actions">
+        <form method="get" action="index.php">
+            <input type="hidden" name="page" value="Checkout_Catalogo" />
+            <button type="submit">Seguir comprando</button>
+        </form>
+
+        {{if hayProductos}}
+            {{if puedeComprar}}
+            <form method="post" action="index.php?page=Checkout_Checkout">
+                <input type="hidden" name="xsrf" value="{{xsrf}}" />
+                <button class="primary" type="submit">Confirmar compra</button>
+            </form>
+            {{endif puedeComprar}}
+            {{ifnot puedeComprar}}
+            <p class="cart-checkout-note">Inicia sesión con una cuenta de cliente para confirmar la compra.</p>
+            {{endifnot puedeComprar}}
+        {{endif hayProductos}}
+    </div>
 </section>

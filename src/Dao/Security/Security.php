@@ -257,6 +257,8 @@ class Security extends \Dao\Table
     {
         $sqlstr = "select * from roles a inner join
         roles_usuarios b on a.rolescod = b.rolescod where a.rolesest = 'ACT'
+        and b.roleuserest = 'ACT'
+        and (b.roleuserexp is null or b.roleuserexp >= now())
         and b.usercod=:usercod and a.rolescod=:rolescod limit 1;";
         $resultados = self::obtenerRegistros(
             $sqlstr,

@@ -2,39 +2,52 @@
 
 namespace Controllers\Checkout;
 
-use Controllers\PublicController;
+use Controllers\PrivateController;
+use Controllers\PrivateNoAuthException;
+use Dao\Transacciones\Transacciones;
+use Utilities\Security;
+use Utilities\Site;
+use Views\Renderer;
 
-class Checkout extends PublicController
+class Checkout extends PrivateController
 {
     public function run(): void
     {
-        $viewData = array();
-        if ($this->isPostBack()) {
-            $PayPalOrder = new \Utilities\Paypal\PayPalOrder(
-                "test" . (time() - 10000000),
-                "http://localhost:8080/mvc202402/index.php?page=Checkout_Error",
-                "http://localhost:8080/mvc202402/index.php?page=Checkout_Accept"
-            );
-
-            $PayPalOrder->addItem("Test", "TestItem1", "PRD1", 100, 15, 1, "DIGITAL_GOODS");
-            $PayPalOrder->addItem("Test 2", "TestItem2", "PRD2", 50, 7.5, 2, "DIGITAL_GOODS");
-
-            $PayPalRestApi = new \Utilities\PayPal\PayPalRestApi(
-                \Utilities\Context::getContextByKey("PAYPAL_CLIENT_ID"),
-                \Utilities\Context::getContextByKey("PAYPAL_CLIENT_SECRET")
-            );
-            $PayPalRestApi->getAccessToken();
-            $response = $PayPalRestApi->createOrder($PayPalOrder);
-
-            $_SESSION["orderid"] = $response->id;
-            foreach ($response->links as $link) {
-                if ($link->rel == "approve") {
-                    \Utilities\Site::redirectTo($link->href);
-                }
-            }
-            die();
+        $usercod = Security::getUserId();
+        if (!Security::isInRol($usercod, "CLIENTE")) {
+            throw new PrivateNoAuthException();
         }
 
-        \Views\Renderer::render("paypal/checkout", $viewData);
+        if (!$this->isPostBack()) {
+            Site::redirectTo("index.php?page=Checkout_Carretilla");
+        }
+
+        $token = isset($_POST["xsrf"]) && is_string($_POST["xsrf"])
+            ? $_POST["xsrf"]
+            : "";
+        if (
+            empty($_SESSION["cart_xsrf"])
+            || !hash_equals($_SESSION["cart_xsrf"], $token)
+        ) {
+            Site::redirectToWithMsg(
+                "index.php?page=Checkout_Carretilla",
+                "La sesión del formulario venció. Intenta de nuevo."
+            );
+        }
+
+        try {
+            $purchase = Transacciones::completarCompraSimulada($usercod);
+        } catch (\RuntimeException $ex) {
+            Site::redirectToWithMsg(
+                "index.php?page=Checkout_Carretilla",
+                $ex->getMessage()
+            );
+        }
+
+        Site::addLink("public/css/checkout.css");
+        Renderer::render("checkout/resultado", array(
+            "total" => number_format($purchase["total"], 2),
+            "reference" => htmlspecialchars($purchase["reference"], ENT_QUOTES, "UTF-8")
+        ));
     }
 }

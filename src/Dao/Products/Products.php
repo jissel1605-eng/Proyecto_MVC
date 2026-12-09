@@ -29,6 +29,27 @@ class Products extends \Dao\Table
         );
     }
 
+    public static function getCatalogo(string $search = "", int $categoryId = 0): array
+    {
+        $sql = "SELECT p.productId, p.productName, p.productDescription,
+                    p.productPrice, p.productImgUrl,
+                    IFNULL(c.categoryName, 'Sin categoría') AS categoryName
+                FROM products p
+                LEFT JOIN categorias c
+                    ON c.categoryId = p.categoryId AND c.categoryStatus = 'ACT'
+                WHERE p.productStatus = 'ACT'
+                    AND (p.productName LIKE :search OR p.productDescription LIKE :search2)
+                    AND (:categoryId = 0 OR p.categoryId = :categoryId2)
+                ORDER BY p.productName ASC;";
+        $like = "%" . $search . "%";
+        return self::obtenerRegistros($sql, array(
+            "search" => $like,
+            "search2" => $like,
+            "categoryId" => $categoryId,
+            "categoryId2" => $categoryId
+        ));
+    }
+
     public static function getById(int $productId)
     {
         $sql = "SELECT * FROM products WHERE productId = :productId;";

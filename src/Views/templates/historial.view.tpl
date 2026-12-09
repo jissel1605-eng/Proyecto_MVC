@@ -44,6 +44,7 @@
                     <tr>
                         {{if esAdministrador}}
                             <th>Cliente</th>
+                            <th>Correo</th>
                         {{endif esAdministrador}}
                         <th>Fecha</th>
                         <th>Referencia</th>
@@ -56,9 +57,10 @@
                 <tbody>
                     {{foreach transacciones}}
                         <tr>
-                            {{if esAdministrador}}
+                            {{if &esAdministrador}}
                                 <td>{{username}}</td>
-                            {{endif esAdministrador}}
+                                <td>{{useremail}}</td>
+                            {{endif &esAdministrador}}
                             <td>{{transactionDate}}</td>
                             <td>{{transactionReference}}</td>
                             <td>L {{transactionTotal}}</td>
