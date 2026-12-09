@@ -15,19 +15,15 @@ class Nav
     }
     public static function setNavContext()
     {
-        $tmpNAVIGATION = Context::getContextByKey("NAVIGATION");
-        if ($tmpNAVIGATION === "") {
-            $tmpNAVIGATION = [];
-            $userID = Security::getUserId();
-            $navigationData = self::getNavFromJson()["private"];
-            foreach ($navigationData as $navEntry) {
-                if (Security::isAuthorized($userID, $navEntry["id"], 'MNU')) {
-                    $tmpNAVIGATION[] = $navEntry;
-                }
+        $tmpNAVIGATION = [];
+        $userID = Security::getUserId();
+        $navigationData = self::getNavFromJson()["private"];
+        foreach ($navigationData as $navEntry) {
+            if (Security::isAuthorized($userID, $navEntry["id"], 'MNU')) {
+                $tmpNAVIGATION[] = $navEntry;
             }
-            $saveToSession = intval(Context::getContextByKey("DEVELOPMENT")) !== 1;
-            Context::setContext("NAVIGATION", $tmpNAVIGATION, $saveToSession);
         }
+        Context::setContext("NAVIGATION", $tmpNAVIGATION);
     }
 
     public static function invalidateNavData()
@@ -39,19 +35,15 @@ class Nav
 
     private static function getNavFromJson()
     {
-        $jsonContent = Context::getContextByKey("NAVIGATION_DATA");
-        if ($jsonContent === "") {
-            $filePath = 'nav.config.json';
-            if (!file_exists($filePath)) {
-                throw new \Exception(sprintf('%s does not exist', $filePath));
-            }
-            if (!is_readable($filePath)) {
-                throw new \Exception(sprintf('%s file is not readable', $filePath));
-            }
-            $jsonContent = file_get_contents($filePath);
-            $saveToSession = intval(Context::getContextByKey("DEVELOPMENT")) !== 1;
-            Context::setContext("NAVIGATION_DATA", $jsonContent, $saveToSession);
+        $filePath = 'nav.config.json';
+        if (!file_exists($filePath)) {
+            throw new \Exception(sprintf('%s does not exist', $filePath));
         }
+        if (!is_readable($filePath)) {
+            throw new \Exception(sprintf('%s file is not readable', $filePath));
+        }
+
+        $jsonContent = file_get_contents($filePath);
         $jsonData = json_decode($jsonContent, true);
         return $jsonData;
     }

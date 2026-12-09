@@ -1,81 +1,78 @@
-<h1>Historial de Transacciones</h1>
-<hr/>
+<section class="depth-1 px-4 py-4">
+    <h1>Historial de Transacciones</h1>
 
-{{if esAdministrador}}
+    {{if esAdministrador}}
+        <h2>Resumen de compras por cliente</h2>
 
-    <h2>Resumen de compras por cliente</h2>
+        {{if hayUsuarios}}
+            <section class="WWList">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Correo</th>
+                            <th>Total de compras</th>
+                            <th>Total comprado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{foreach resumenUsuarios}}
+                            <tr>
+                                <td>{{username}}</td>
+                                <td>{{useremail}}</td>
+                                <td>{{totalTransacciones}}</td>
+                                <td>L {{totalComprado}}</td>
+                            </tr>
+                        {{endfor resumenUsuarios}}
+                    </tbody>
+                </table>
+            </section>
+        {{endif hayUsuarios}}
 
-    {{if hayUsuarios}}
-        <div class="table-responsive">
-            <table class="table">
+        <hr/>
+        <h2>Todas las transacciones</h2>
+    {{endif esAdministrador}}
+
+    {{ifnot esAdministrador}}
+        <h2>Mis compras</h2>
+    {{endifnot esAdministrador}}
+
+    {{if hayTransacciones}}
+        <section class="WWList">
+            <table>
                 <thead>
                     <tr>
-                        <th>Cliente</th>
-                        <th>Correo</th>
-                        <th>Total de compras</th>
-                        <th>Total comprado</th>
+                        {{if esAdministrador}}
+                            <th>Cliente</th>
+                        {{endif esAdministrador}}
+                        <th>Fecha</th>
+                        <th>Referencia</th>
+                        <th>Total</th>
+                        <th>Moneda</th>
+                        <th>Estado</th>
+                        <th>Método de pago</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {{foreach resumenUsuarios}}
+                    {{foreach transacciones}}
                         <tr>
-                            <td>{{username}}</td>
-                            <td>{{useremail}}</td>
-                            <td>{{totalTransacciones}}</td>
-                            <td>$ {{totalComprado}}</td>
+                            {{if esAdministrador}}
+                                <td>{{username}}</td>
+                            {{endif esAdministrador}}
+                            <td>{{transactionDate}}</td>
+                            <td>{{transactionReference}}</td>
+                            <td>L {{transactionTotal}}</td>
+                            <td>{{transactionCurrency}}</td>
+                            <td>{{transactionStatus}}</td>
+                            <td>{{paymentMethod}}</td>
                         </tr>
-                    {{endfor resumenUsuarios}}
+                    {{endfor transacciones}}
                 </tbody>
             </table>
-        </div>
-    {{endif hayUsuarios}}
+        </section>
+    {{endif hayTransacciones}}
 
-    <hr/>
-    <h2>Todas las transacciones</h2>
-
-{{endif esAdministrador}}
-
-{{ifnot esAdministrador}}
-    <h2>Mis compras</h2>
-{{endifnot esAdministrador}}
-
-{{if hayTransacciones}}
-
-    <div class="table-responsive">
-        <table class="table">
-            <thead>
-                <tr>
-                    {{if esAdministrador}}
-                        <th>Cliente</th>
-                    {{endif esAdministrador}}
-                    <th>Fecha</th>
-                    <th>Referencia</th>
-                    <th>Total</th>
-                    <th>Moneda</th>
-                    <th>Estado</th>
-                    <th>Método de pago</th>
-                </tr>
-            </thead>
-            <tbody>
-                {{foreach transacciones}}
-                    <tr>
-                        {{if esAdministrador}}
-                            <td>{{username}}</td>
-                        {{endif esAdministrador}}
-                        <td>{{transactionDate}}</td>
-                        <td>{{transactionReference}}</td>
-                        <td>$ {{transactionTotal}}</td>
-                        <td>{{transactionCurrency}}</td>
-                        <td>{{transactionStatus}}</td>
-                        <td>PayPal</td>
-                    </tr>
-                {{endfor transacciones}}
-            </tbody>
-        </table>
-    </div>
-
-{{endif hayTransacciones}}
-
-{{ifnot hayTransacciones}}
-    <p>No hay transacciones registradas todavía.</p>
-{{endifnot hayTransacciones}}
+    {{ifnot hayTransacciones}}
+        <p>No hay transacciones registradas todavía.</p>
+    {{endifnot hayTransacciones}}
+</section>

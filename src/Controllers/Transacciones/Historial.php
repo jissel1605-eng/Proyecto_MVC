@@ -99,11 +99,7 @@ class Historial extends PrivateController
                     2
                 ),
 
-                "transactionCurrency" => htmlspecialchars(
-                    $row["transactionCurrency"],
-                    ENT_QUOTES,
-                    "UTF-8"
-                ),
+                "transactionCurrency" => "L",
 
                 "transactionStatus" => htmlspecialchars(
                     $row["transactionStatus"],
