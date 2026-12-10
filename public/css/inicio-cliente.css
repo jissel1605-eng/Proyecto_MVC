@@ -4,7 +4,7 @@
   padding: 1rem 0 2rem;
 }
 
-.bienvenida-cliente__hero {
+.bienvenida-cliente-hero {
   position: relative;
   display: grid;
   min-height: min(620px, calc(100vh - 150px));
@@ -15,56 +15,53 @@
   box-shadow: 0 16px 42px rgb(42 54 34 / 12%);
 }
 
-.bienvenida-cliente__contenido {
+.bienvenida-cliente-contenido {
   z-index: 1;
   align-self: center;
-  padding: clamp(2rem, 6vw, 5.5rem);
+  padding: 2rem;
 }
 
-.bienvenida-cliente__marca {
+.bienvenida-cliente-marca {
   margin: 0 0 1.25rem;
   color: #65704f;
   font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
 }
 
-.bienvenida-cliente__marca span {
+.bienvenida-cliente-marca span {
   padding: 0 0.25rem;
   color: #b19557;
 }
 
-.bienvenida-cliente__contenido h1 {
+.bienvenida-cliente-contenido h1 {
   margin: 0;
   color: #283522;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  font-size: 2.8rem;
   font-weight: 500;
-  letter-spacing: -0.045em;
   line-height: 1.03;
 }
 
-.bienvenida-cliente__contenido h1 em {
+.bienvenida-cliente-contenido h1 em {
   color: #657a4e;
   font-weight: 400;
 }
 
-.bienvenida-cliente__descripcion {
+.bienvenida-cliente-descripcion {
   max-width: 34rem;
   margin: 1.5rem 0 0;
   color: #565b4e;
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  font-size: 1rem;
   line-height: 1.75;
 }
 
-.bienvenida-cliente__acciones {
+.bienvenida-cliente-acciones {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
   margin-top: 2rem;
 }
 
-.bienvenida-cliente__boton {
+.bienvenida-cliente-boton {
   display: inline-flex;
   min-height: 3rem;
   align-items: center;
@@ -75,30 +72,25 @@
   border-radius: 999px;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 160ms ease, transform 160ms ease;
 }
 
-.bienvenida-cliente__boton:hover {
-  transform: translateY(-2px);
-}
-
-.bienvenida-cliente__boton--principal {
+.bienvenida-cliente-boton-principal {
   background: #536744;
   color: #fff;
 }
 
-.bienvenida-cliente__boton--principal:hover {
+.bienvenida-cliente-boton-principal:hover {
   background: #3e5032;
 }
 
-.bienvenida-cliente__arte {
+.bienvenida-cliente-arte {
   position: relative;
   min-height: 360px;
   overflow: hidden;
   background-color: #e4e9d8;
 }
 
-.bienvenida-cliente__foto {
+.bienvenida-cliente-foto {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -107,7 +99,7 @@
   object-position: center;
 }
 
-.bienvenida-cliente__pie {
+.bienvenida-cliente-pie {
   margin: 1rem 0 0;
   color: #666b5d;
   font-size: 0.95rem;
@@ -120,41 +112,50 @@
     padding-top: 0.25rem;
   }
 
-  .bienvenida-cliente__hero {
+  .bienvenida-cliente-hero {
     grid-template-columns: 1fr;
   }
 
-  .bienvenida-cliente__contenido {
-    padding: clamp(2rem, 9vw, 3.5rem);
+  .bienvenida-cliente-contenido {
+    padding: 2rem;
   }
 
-  .bienvenida-cliente__arte {
+  .bienvenida-cliente-arte {
     min-height: 300px;
   }
 
 }
 
 @media (max-width: 460px) {
-  .bienvenida-cliente__contenido h1 {
-    font-size: clamp(2.55rem, 12vw, 3.5rem);
+  .bienvenida-cliente-contenido h1 {
+    font-size: 2.55rem;
   }
 
-  .bienvenida-cliente__acciones {
+  .bienvenida-cliente-acciones {
     align-items: stretch;
     flex-direction: column;
   }
 
-  .bienvenida-cliente__boton {
+  .bienvenida-cliente-boton {
     width: 100%;
   }
 
-  .bienvenida-cliente__arte {
+  .bienvenida-cliente-arte {
     min-height: 260px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .bienvenida-cliente__boton {
-    transition: none;
+/*COMPUTADORA*/
+@media (min-width: 1024px) {
+  .bienvenida-cliente-contenido {
+    padding: 5.5rem;
+  }
+
+  .bienvenida-cliente-contenido h1 {
+    font-size: 3.6rem;
+  }
+
+  .bienvenida-cliente-descripcion {
+    font-size: 1.15rem;
   }
 }

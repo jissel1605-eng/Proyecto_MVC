@@ -10,6 +10,8 @@ use Utilities\Security;
 use Utilities\Site;
 use Views\Renderer;
 
+const CATALOGO_XSF_SEED = "ayala_natural_catalogo";
+
 class Catalogo extends PrivateController
 {
     public function run(): void
@@ -18,44 +20,17 @@ class Catalogo extends PrivateController
             throw new PrivateNoAuthException();
         }
 
-        if (empty($_SESSION["cart_xsrf"])) {
-            $_SESSION["cart_xsrf"] = bin2hex(random_bytes(16));
-        }
+        $search = trim($_GET["search"] ?? "");
+        $categoryId = intval($_GET["categoryId"] ?? 0);
 
-        $search = isset($_GET["search"]) && is_string($_GET["search"])
-            ? trim($_GET["search"])
-            : "";
-        $rawCategoryId = isset($_GET["categoryId"]) ? $_GET["categoryId"] : 0;
-        $categoryId = is_scalar($rawCategoryId)
-            ? filter_var($rawCategoryId, FILTER_VALIDATE_INT)
-            : false;
-        $categoryId = $categoryId !== false && $categoryId > 0 ? $categoryId : 0;
-        $categories = DaoProducts::getCategorias();
+        $disponibles = Cart::getProductosDisponibles();
 
-        $validCategoryIds = array();
-        foreach ($categories as $category) {
-            $validCategoryIds[] = (int) $category["categoryId"];
-        }
-        if ($categoryId > 0 && !in_array($categoryId, $validCategoryIds, true)) {
-            $categoryId = 0;
-        }
-
-        $availableProducts = Cart::getProductosDisponibles();
         $products = array();
         foreach (DaoProducts::getCatalogo($search, $categoryId) as $product) {
-            $productId = (int) $product["productId"];
-            $availableStock = isset($availableProducts[$productId])
-                ? max(0, (int) $availableProducts[$productId]["productStock"])
-                : 0;
-            $imageUrl = $product["productImgUrl"];
-            $scheme = is_string($imageUrl) ? parse_url($imageUrl, PHP_URL_SCHEME) : "";
-
-            if (
-                !is_string($imageUrl)
-                || !filter_var($imageUrl, FILTER_VALIDATE_URL)
-                || !in_array(strtolower((string) $scheme), array("http", "https"), true)
-            ) {
-                $imageUrl = "";
+            $productId = intval($product["productId"]);
+            $stock = 0;
+            if (isset($disponibles[$productId]) && $disponibles[$productId]["productStock"] > 0) {
+                $stock = intval($disponibles[$productId]["productStock"]);
             }
 
             $products[] = array(
@@ -63,30 +38,34 @@ class Catalogo extends PrivateController
                 "productName" => htmlspecialchars($product["productName"], ENT_QUOTES, "UTF-8"),
                 "productDescription" => htmlspecialchars($product["productDescription"], ENT_QUOTES, "UTF-8"),
                 "categoryName" => htmlspecialchars($product["categoryName"], ENT_QUOTES, "UTF-8"),
-                "productPrice" => number_format((float) $product["productPrice"], 2),
-                "productImgUrl" => htmlspecialchars($imageUrl, ENT_QUOTES, "UTF-8"),
-                "availableStock" => $availableStock,
-                "inStock" => $availableStock > 0
+                "productPrice" => number_format($product["productPrice"], 2),
+                "productImgUrl" => htmlspecialchars($product["productImgUrl"] ?? "", ENT_QUOTES, "UTF-8"),
+                "availableStock" => $stock,
+                "inStock" => $stock > 0
             );
         }
 
-        $viewCategories = array();
-        foreach ($categories as $category) {
-            $viewCategories[] = array(
-                "categoryId" => (int) $category["categoryId"],
+        $categorias = array();
+        foreach (DaoProducts::getCategorias() as $category) {
+            $categorias[] = array(
+                "categoryId" => $category["categoryId"],
                 "categoryName" => htmlspecialchars($category["categoryName"], ENT_QUOTES, "UTF-8"),
-                "selected" => (int) $category["categoryId"] === $categoryId ? "selected" : ""
+                "selected" => intval($category["categoryId"]) === $categoryId ? "selected" : ""
             );
         }
 
-        Site::addLink("public/css/catalogo.css?v=4");
+        // Token del formulario "Agregar", lo valida la carretilla
+        $token = hash("sha256", time() . rand(1, 99999) . CATALOGO_XSF_SEED);
+        $_SESSION["CART_XSF_T"] = $token;
+
+        Site::addLink("public/css/catalogo.css?v=5");
         Renderer::render("checkout/catalogo", array(
             "productos" => $products,
             "hayProductos" => count($products) > 0,
-            "categorias" => $viewCategories,
+            "categorias" => $categorias,
             "search" => htmlspecialchars($search, ENT_QUOTES, "UTF-8"),
             "categoryId" => $categoryId,
-            "xsrf" => $_SESSION["cart_xsrf"]
+            "xsftoken" => $token
         ));
     }
 }

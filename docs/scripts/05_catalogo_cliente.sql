@@ -10,7 +10,7 @@ VALUES
     ),
     (
         'Controllers\\Checkout\\Checkout',
-        'Confirmar compra simulada',
+        'Pagar la compra con PayPal',
         'ACT',
         'CTR'
     ),

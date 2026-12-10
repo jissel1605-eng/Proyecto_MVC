@@ -4,7 +4,7 @@
       <h1 class="col-12">{{modeTitle}}</h1>
     </section>
     <section class="depth-1 py-5 row col-12 col-m-8 offset-m-2 col-xl-6 offset-xl-3">
-      <input type="hidden" name="xsrf" value="{{xsrf}}" />
+      <input type="hidden" name="xsftoken" value="{{xsftoken}}" />
       <input type="hidden" name="productId" value="{{productId}}" />
 
       <div class="row">
@@ -47,7 +47,6 @@
       <div class="row">
         <label class="col-12 col-m-4 flex align-center" for="productImgUrl">URL de imagen</label>
         <div class="col-12 col-m-8"><input class="width-full" type="text" id="productImgUrl" name="productImgUrl" value="{{productImgUrl}}" {{readonly}} /></div>
-        {{if errorImg}}<div class="error col-12 py-2 col-m-8 offset-m-4">{{errorImg}}</div>{{endif errorImg}}
       </div>
 
       <div class="row">

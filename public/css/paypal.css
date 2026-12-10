@@ -1,0 +1,27 @@
+/*RESULTADO DEL PAGO CON PAYPAL*/
+.resultado-pago {
+  max-width: 700px;
+  margin: 2rem auto;
+}
+
+.resultado-ok, .resultado-error {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.resultado-ok {
+  background-color: #edf0e7;
+}
+
+.resultado-ok h2 {
+  color: #536744;
+}
+
+.resultado-error {
+  background-color: #fef2f2;
+}
+
+.resultado-error h2 {
+  color: #9c3d32;
+}

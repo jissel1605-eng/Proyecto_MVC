@@ -1,0 +1,161 @@
+/*HERO*/
+.hero-panel {
+  position: relative;
+  width: 100%;
+  height: 75vh;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hero-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-panel .hero-card {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  background-color: #f5f4ef;
+  padding: 1.25rem;
+  border-radius: 8px;
+  box-shadow: 3px 3px 15px #283522;
+}
+
+.hero-card .hero-lugar {
+  color: #536744;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.hero-card h2 {
+  font-size: 1.3rem;
+  margin: 0.5rem 0;
+}
+
+.hero-card p {
+  color: #666b5d;
+  margin: 0 0 1rem 0;
+}
+
+.hero-card a, .card-footer a, .cta a {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  color: #fff;
+  background-color: #536744;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.hero-card a:hover, .card-footer a:hover, .cta a:hover {
+  background-color: #3e5032;
+}
+
+/*SECCIONES*/
+.seccion {
+  margin: 2.5rem 0;
+}
+
+.seccion h2 {
+  margin-bottom: 1rem;
+}
+
+/*CARDS*/
+.card {
+  height: 100%;
+  background-color: #fff;
+  border: 1px solid #e4e1d7;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.card .card-header img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card .card-body, .card .card-footer {
+  padding: 0.75rem 1rem;
+}
+
+.card .card-body h3 {
+  font-size: 1rem;
+  margin: 0.25rem 0;
+}
+
+.card .card-body p {
+  color: #666b5d;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.card .card-body .categoria {
+  color: #666b5d;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.card .card-body em {
+  color: #536744;
+  font-size: 1.1rem;
+  font-style: normal;
+  font-weight: bold;
+}
+
+ /* Call to action  */
+.cta {
+  background-color: #283522;
+  color: #f5f4ef;
+  border-radius: 8px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+.cta h2 {
+  color: #fff;
+  margin-top: 0;
+}
+
+.cta p {
+  margin-bottom: 1.5rem;
+}
+
+.cta a {
+  margin-bottom: 0.75rem;
+}
+
+.cta a.secundario {
+  background-color: transparent;
+  border: 1px solid #f5f4ef;
+}
+
+.creditos {
+  color: #666b5d;
+  font-size: 0.75rem;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+/* Responsiveness */
+@media (min-width: 768px) {
+  .hero-panel .hero-card {
+    left: 2rem;
+    right: auto;
+    bottom: 2rem;
+    width: 420px;
+  }
+
+  .hero-card h2 {
+    font-size: 1.6rem;
+  }
+
+  .cta a {
+    display: inline-block;
+    margin: 0 0.5rem;
+  }
+}

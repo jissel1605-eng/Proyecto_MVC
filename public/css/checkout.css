@@ -2,7 +2,6 @@
   border-color: #536744;
   background-color: #536744;
   color: #fff;
-  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .carretilla-page button:hover,

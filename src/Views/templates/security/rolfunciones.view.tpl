@@ -5,7 +5,7 @@
 
   {{if mensaje}}
   <section class="row col-12">
-    <div class="col-12" style="padding:10px; background:#d4edda; color:#155724; border-radius:4px;">
+    <div class="col-12 mensaje-ok">
       <strong>{{mensaje}}</strong>
     </div>
   </section>
@@ -13,7 +13,7 @@
 
   {{if error}}
   <section class="row col-12">
-    <div class="error col-12" style="padding:10px; background:#f8d7da; color:#721c24; border-radius:4px;">
+    <div class="col-12 mensaje-error">
       <strong>{{error}}</strong>
     </div>
   </section>
@@ -21,7 +21,8 @@
 
   <section class="depth-1 py-4 row col-12">
     <h2 class="col-12">1. Seleccione un Rol</h2>
-    <table class="col-12">
+    <section class="WWList col-12">
+    <table>
       <thead>
         <tr>
           <th>Código</th>
@@ -43,13 +44,15 @@
         {{endfor roles}}
       </tbody>
     </table>
+    </section>
   </section>
 
   {{if hasRol}}
   <section class="depth-1 py-4 row col-12">
     <h2 class="col-12">2. Funciones Disponibles para: {{rolescod}} ({{rolesdsc}})</h2>
     {{if hasFuncionesDisponibles}}
-    <table class="col-12">
+    <section class="WWList col-12">
+    <table>
       <thead>
         <tr>
           <th>Descripción</th>
@@ -71,12 +74,14 @@
         {{endfor funcionesDisponibles}}
       </tbody>
     </table>
+    </section>
     {{endif hasFuncionesDisponibles}}
   </section>
 
   <section class="depth-1 py-4 row col-12">
     <h2 class="col-12">3. Funciones Asignadas a: {{rolescod}} ({{rolesdsc}})</h2>
-    <table class="col-12">
+    <section class="WWList col-12">
+    <table>
       <thead>
         <tr>
           <th>Función</th>
@@ -106,6 +111,7 @@
         {{endfor funcionesAsignadas}}
       </tbody>
     </table>
+    </section>
   </section>
   {{endif hasRol}}
 </section>

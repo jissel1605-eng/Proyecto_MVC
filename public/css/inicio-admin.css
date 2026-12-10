@@ -4,7 +4,7 @@
   padding: 1rem 0 2rem;
 }
 
-.inicio-admin__hero {
+.inicio-admin-hero {
   display: flex;
   min-height: min(460px, calc(100vh - 180px));
   align-items: center;
@@ -15,46 +15,43 @@
   box-shadow: 0 16px 42px rgb(42 54 34 / 12%);
 }
 
-.inicio-admin__contenido {
+.inicio-admin-contenido {
   width: min(100%, 780px);
-  padding: clamp(2rem, 6vw, 5rem);
+  padding: 2rem;
   text-align: center;
 }
 
-.inicio-admin__marca,
-.inicio-admin__sobrelinea {
+.inicio-admin-marca,
+.inicio-admin-sobrelinea {
   margin: 0 0 1.1rem;
   color: #65704f;
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
 }
 
-.inicio-admin__marca span {
+.inicio-admin-marca span {
   padding: 0 0.25rem;
   color: #b19557;
 }
 
-.inicio-admin__contenido h1 {
+.inicio-admin-contenido h1 {
   margin: 0;
   color: #283522;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  font-size: 2.8rem;
   font-weight: 500;
-  letter-spacing: -0.045em;
   line-height: 1.03;
 }
 
-.inicio-admin__contenido h1 em {
+.inicio-admin-contenido h1 em {
   color: #657a4e;
   font-weight: 400;
 }
 
-.inicio-admin__accesos {
+.inicio-admin-accesos {
   margin-top: 2rem;
 }
 
-.inicio-admin__encabezado {
+.inicio-admin-encabezado {
   display: flex;
   align-items: end;
   justify-content: space-between;
@@ -62,31 +59,30 @@
   margin-bottom: 1rem;
 }
 
-.inicio-admin__encabezado h2 {
+.inicio-admin-encabezado h2 {
   margin: 0;
   color: #283522;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-size: 1.7rem;
   font-weight: 500;
 }
 
-.inicio-admin__encabezado > p {
+.inicio-admin-encabezado > p {
   margin: 0 0 0.25rem;
   color: #666b5d;
 }
 
-.inicio-admin__sobrelinea {
+.inicio-admin-sobrelinea {
   margin-bottom: 0.35rem;
   font-size: 0.72rem;
 }
 
-.inicio-admin__grid {
+.inicio-admin-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 1rem;
 }
 
-.inicio-admin__tarjeta {
+.inicio-admin-tarjeta {
   display: flex;
   min-height: 210px;
   flex-direction: column;
@@ -98,34 +94,20 @@
   color: inherit;
   text-decoration: none;
   box-shadow: 0 4px 14px rgb(44 45 48 / 7%);
-  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-.inicio-admin__tarjeta:hover {
-  transform: translateY(-3px);
+.inicio-admin-tarjeta:hover {
   border-color: #aab49b;
   box-shadow: 0 10px 24px rgb(44 45 48 / 12%);
 }
 
-.inicio-admin__numero {
-  display: grid;
-  width: 2.4rem;
-  height: 2.4rem;
-  place-items: center;
-  border-radius: 50%;
-  background: #edf0e7;
-  color: #536744;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.inicio-admin__tarjeta h3 {
+.inicio-admin-tarjeta h3 {
   margin: 1rem 0 0.4rem;
   color: #283522;
   font-size: 1.05rem;
 }
 
-.inicio-admin__tarjeta p {
+.inicio-admin-tarjeta p {
   flex: 1;
   margin: 0;
   color: #666b5d;
@@ -133,7 +115,7 @@
   line-height: 1.55;
 }
 
-.inicio-admin__enlace {
+.inicio-admin-enlace {
   margin-top: 1rem;
   color: #536744;
   font-size: 0.9rem;
@@ -145,24 +127,33 @@
     padding-top: 0.25rem;
   }
 
-  .inicio-admin__contenido {
-    padding: clamp(2rem, 9vw, 3.5rem);
+  .inicio-admin-contenido {
+    padding: 2rem;
   }
 
-  .inicio-admin__encabezado {
+  .inicio-admin-encabezado {
     align-items: flex-start;
     flex-direction: column;
   }
 }
 
 @media (max-width: 460px) {
-  .inicio-admin__contenido h1 {
-    font-size: clamp(2.55rem, 12vw, 3.5rem);
+  .inicio-admin-contenido h1 {
+    font-size: 2.55rem;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .inicio-admin__tarjeta {
-    transition: none;
+/*COMPUTADORA*/
+@media (min-width: 1024px) {
+  .inicio-admin-contenido {
+    padding: 5rem;
+  }
+
+  .inicio-admin-contenido h1 {
+    font-size: 5.2rem;
+  }
+
+  .inicio-admin-encabezado h2 {
+    font-size: 2.3rem;
   }
 }

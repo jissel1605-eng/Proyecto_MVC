@@ -5,7 +5,7 @@
 
   {{if mensaje}}
   <section class="row col-12">
-    <div class="col-12" style="padding:10px; background:#d4edda; color:#155724; border-radius:4px;">
+    <div class="col-12 mensaje-ok">
       <strong>{{mensaje}}</strong>
     </div>
   </section>
@@ -13,7 +13,7 @@
 
   {{if error}}
   <section class="row col-12">
-    <div class="error col-12" style="padding:10px; background:#f8d7da; color:#721c24; border-radius:4px;">
+    <div class="col-12 mensaje-error">
       <strong>{{error}}</strong>
     </div>
   </section>
@@ -21,7 +21,8 @@
 
   <section class="depth-1 py-4 row col-12">
     <h2 class="col-12">1. Seleccione un Usuario</h2>
-    <table class="col-12">
+    <section class="WWList col-12">
+    <table>
       <thead>
         <tr>
           <th>ID</th>
@@ -45,13 +46,15 @@
         {{endfor usuarios}}
       </tbody>
     </table>
+    </section>
   </section>
 
   {{if hasUsuario}}
   <section class="depth-1 py-4 row col-12">
     <h2 class="col-12">2. Roles Disponibles para: {{username}} ({{useremail}})</h2>
     {{if hasRolesDisponibles}}
-    <table class="col-12">
+    <section class="WWList col-12">
+    <table>
       <thead>
         <tr>
           <th>Código</th>
@@ -73,12 +76,14 @@
         {{endfor rolesDisponibles}}
       </tbody>
     </table>
+    </section>
     {{endif hasRolesDisponibles}}
   </section>
 
   <section class="depth-1 py-4 row col-12">
     <h2 class="col-12">3. Roles Asignados a: {{username}} ({{useremail}})</h2>
-    <table class="col-12">
+    <section class="WWList col-12">
+    <table>
       <thead>
         <tr>
           <th>Código</th>
@@ -106,6 +111,7 @@
         {{endfor rolesAsignados}}
       </tbody>
     </table>
+    </section>
   </section>
   {{endif hasUsuario}}
 </section>

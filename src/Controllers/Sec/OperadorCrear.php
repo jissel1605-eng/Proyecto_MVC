@@ -44,7 +44,7 @@ class OperadorCrear extends PrivateController
                     if (Security::newOperador($this->txtEmail, $this->txtUsername, $this->txtPswd)) {
                         Site::redirectToWithMsg(
                             "index.php?page=Sec_UsuarioRoles",
-                            "Operador creado y asignado al rol OPERADOR correctamente."
+                            "Operador creado."
                         );
                         return;
                     }

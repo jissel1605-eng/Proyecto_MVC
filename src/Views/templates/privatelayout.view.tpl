@@ -4,13 +4,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AYALA NATURAL</title>
+    <title>{{SITE_TITLE}}</title>
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{~BASE_DIR}}/public/css/appstyle.css" />
-    <script src="https://kit.fontawesome.com/{{FONT_AWESOME_KIT}}.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="{{~BASE_DIR}}/public/css/theme.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
     {{foreach SiteLinks}}
         <link rel="stylesheet" href="{{~BASE_DIR}}/{{this}}" />
@@ -32,13 +33,13 @@
             <div class="hmb dgn pt-2"></div>
         </label>
 
-        <h1>AYALA NATURAL</h1>
+        <h1>{{SITE_TITLE}}</h1>
 
         <nav id="menu">
             <ul>
                 <li>
                     <a href="index.php?page={{PRIVATE_DEFAULT_CONTROLLER}}">
-                        <i class="fas fa-home"></i>&nbsp;Inicio
+                        <i class="fas fa-fw fa-home"></i>&nbsp;Inicio
                     </a>
                 </li>
 
@@ -50,7 +51,7 @@
 
                 <li>
                     <a href="index.php?page=sec_logout">
-                        <i class="fas fa-sign-out-alt"></i>&nbsp;Salir
+                        <i class="fas fa-fw fa-sign-out-alt"></i>&nbsp;Salir
                     </a>
                 </li>
             </ul>
@@ -60,7 +61,7 @@
             <span class="username">
                 {{userName}}
                 <a href="index.php?page=sec_logout">
-                    <i class="fas fa-sign-out-alt"></i>
+                    <i class="fas fa-fw fa-sign-out-alt"></i>
                 </a>
             </span>
         {{endwith login}}

@@ -7,6 +7,8 @@ use Dao\Products\Products as DaoProducts;
 use Utilities\Site;
 use Views\Renderer;
 
+const PRODUCTO_FORM_XSF_SEED = "ayala_natural_productos";
+
 class Producto extends PrivateController
 {
     private $mode = "INS";
@@ -33,6 +35,7 @@ class Producto extends PrivateController
     );
     private $errors = array();
     private $generalError = "";
+    private $xsfToken = "";
 
     private function hasModePermission(string $mode): bool
     {
@@ -57,10 +60,6 @@ class Producto extends PrivateController
             return;
         }
 
-        if (empty($_SESSION["prd_xsrf"])) {
-            $_SESSION["prd_xsrf"] = bin2hex(random_bytes(16));
-        }
-
         if ($this->mode !== "INS") {
             $id = intval(isset($_GET["id"]) ? $_GET["id"] : (isset($_POST["productId"]) ? $_POST["productId"] : 0));
             $db = DaoProducts::getById($id);
@@ -79,9 +78,8 @@ class Producto extends PrivateController
 
     private function handlePost(): void
     {
-        $token = isset($_POST["xsrf"]) ? $_POST["xsrf"] : "";
-        if (!hash_equals($_SESSION["prd_xsrf"], $token)) {
-            $this->generalError = "Sesión del formulario inválida, recargue la página.";
+        if (!$this->validateXsfToken($_POST["xsftoken"] ?? "")) {
+            $this->generalError = "Algo no esta bien, intente nuevamente!";
             return;
         }
 
@@ -96,8 +94,7 @@ class Producto extends PrivateController
                 Site::redirectToWithMsg("index.php?page=Productos_Productos", "Producto eliminado");
             } catch (\PDOException $ex) {
                 error_log($ex->getMessage());
-                $this->generalError = "No se puede eliminar: el producto está en una carretilla o transacción. "
-                    . "Márquelo como Inactivo en su lugar.";
+                $this->generalError = "No se puede eliminar porque está en una carretilla o compra. Márquelo como Inactivo.";
             }
             return;
         }
@@ -160,17 +157,14 @@ class Producto extends PrivateController
         if ($d["productDescription"] === "") {
             $this->errors["errorDescription"] = "La descripción es obligatoria.";
         }
-        if (filter_var($d["productPrice"], FILTER_VALIDATE_FLOAT) === false || floatval($d["productPrice"]) <= 0) {
+        if (!is_numeric($d["productPrice"]) || floatval($d["productPrice"]) <= 0) {
             $this->errors["errorPrice"] = "El precio debe ser un número mayor que 0.";
         }
-        if (filter_var($d["productStock"], FILTER_VALIDATE_INT) === false || intval($d["productStock"]) < 0) {
+        if (!is_numeric($d["productStock"]) || intval($d["productStock"]) < 0) {
             $this->errors["errorStock"] = "El stock debe ser un entero mayor o igual a 0.";
         }
         if (!in_array($d["productStatus"], array("ACT", "INA"))) {
             $this->errors["errorStatus"] = "Estado inválido.";
-        }
-        if ($d["productImgUrl"] !== "" && filter_var($d["productImgUrl"], FILTER_VALIDATE_URL) === false) {
-            $this->errors["errorImg"] = "La URL de la imagen no es válida.";
         }
         $validCat = false;
         foreach (DaoProducts::getCategorias() as $cat) {
@@ -184,16 +178,36 @@ class Producto extends PrivateController
         return count($this->errors) === 0;
     }
 
+    private function generarXsfToken()
+    {
+        $token = hash("sha256", time() . rand(1, 99999) . PRODUCTO_FORM_XSF_SEED);
+        $_SESSION["PRODUCTO_FORM_XSF_T"] = $token;
+        $this->xsfToken = $token;
+    }
+
+    private function validateXsfToken($token): bool
+    {
+        if (isset($_SESSION["PRODUCTO_FORM_XSF_T"])) {
+            if ($token === $_SESSION["PRODUCTO_FORM_XSF_T"]) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private function escapar($valor)
+    {
+        return htmlspecialchars($valor ?? "", ENT_QUOTES, "UTF-8");
+    }
+
     private function renderView(): void
     {
-        $esc = function ($v) {
-            return htmlspecialchars((string) $v, ENT_QUOTES, "UTF-8");
-        };
+        $this->generarXsfToken();
         $categorias = array();
         foreach (DaoProducts::getCategorias() as $cat) {
             $categorias[] = array(
                 "categoryId" => $cat["categoryId"],
-                "categoryName" => $esc($cat["categoryName"]),
+                "categoryName" => $this->escapar($cat["categoryName"]),
                 "selected" => intval($cat["categoryId"]) === intval($this->data["categoryId"]) ? "selected" : ""
             );
         }
@@ -201,16 +215,16 @@ class Producto extends PrivateController
         $viewData = array(
             "modeTitle" => $this->modeTitles[$this->mode],
             "mode" => $this->mode,
-            "xsrf" => $_SESSION["prd_xsrf"],
+            "xsftoken" => $this->xsfToken,
             "readonly" => $readonly,
             "showAction" => $this->mode !== "DSP",
             "actionLabel" => $this->mode === "DEL" ? "Eliminar" : "Guardar",
             "productId" => intval($this->data["productId"]),
-            "productName" => $esc($this->data["productName"]),
-            "productDescription" => $esc($this->data["productDescription"]),
-            "productPrice" => $esc($this->data["productPrice"]),
-            "productImgUrl" => $esc($this->data["productImgUrl"]),
-            "productStock" => $esc($this->data["productStock"]),
+            "productName" => $this->escapar($this->data["productName"]),
+            "productDescription" => $this->escapar($this->data["productDescription"]),
+            "productPrice" => $this->escapar($this->data["productPrice"]),
+            "productImgUrl" => $this->escapar($this->data["productImgUrl"]),
+            "productStock" => $this->escapar($this->data["productStock"]),
             "selACT" => $this->data["productStatus"] === "ACT" ? "selected" : "",
             "selINA" => $this->data["productStatus"] === "INA" ? "selected" : "",
             "categorias" => $categorias,

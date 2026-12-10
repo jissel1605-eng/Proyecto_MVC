@@ -8,6 +8,8 @@ use Utilities\Security;
 use Utilities\Site;
 use Views\Renderer;
 
+const CARRETILLA_XSF_SEED = "ayala_natural_carretilla";
+
 class Carretilla extends PublicController
 {
     public function run(): void
@@ -16,55 +18,32 @@ class Carretilla extends PublicController
 
         if ($anon) {
             if (empty($_SESSION["anoncod"])) {
-                $_SESSION["anoncod"] = bin2hex(random_bytes(16));
+                $_SESSION["anoncod"] = hash("sha256", time() . rand(1, 99999) . CARRETILLA_XSF_SEED);
             }
             $usercod = $_SESSION["anoncod"];
         } else {
             $usercod = Security::getUserId();
         }
 
-        if (empty($_SESSION["cart_xsrf"])) {
-            $_SESSION["cart_xsrf"] = bin2hex(random_bytes(16));
-        }
-
         if ($this->isPostBack()) {
-            $token = isset($_POST["xsrf"]) ? $_POST["xsrf"] : "";
+            $this->validateXsfToken($_POST["xsftoken"] ?? "");
 
-            if (!is_string($token) || !hash_equals($_SESSION["cart_xsrf"], $token)) {
-                Site::redirectToWithMsg(
-                    "index.php?page=Checkout_Carretilla",
-                    "Formulario invalido."
-                );
-            }
-
-            $accion = isset($_POST["accion"]) ? $_POST["accion"] : "";
-            $productId = filter_input(INPUT_POST, "productId", FILTER_VALIDATE_INT);
-            $cantidad = filter_input(INPUT_POST, "cantidad", FILTER_VALIDATE_INT);
+            $accion = $_POST["accion"] ?? "";
+            $productId = intval($_POST["productId"] ?? 0);
+            $cantidad = intval($_POST["cantidad"] ?? 0);
             $resultado = false;
 
             if ($productId > 0) {
-                try {
-                    switch ($accion) {
-                        case "agregar":
-                            $resultado = Cart::agregarProducto(
-                                $usercod, $productId, $cantidad, $anon
-                            );
-                            break;
-
-                        case "actualizar":
-                            $resultado = Cart::actualizarCantidad(
-                                $usercod, $productId, $cantidad, $anon
-                            );
-                            break;
-
-                        case "eliminar":
-                            $resultado = Cart::eliminarProducto(
-                                $usercod, $productId, $anon
-                            );
-                            break;
-                    }
-                } catch (\PDOException $ex) {
-                    error_log($ex->getMessage());
+                switch ($accion) {
+                    case "agregar":
+                        $resultado = Cart::agregarProducto($usercod, $productId, $cantidad, $anon);
+                        break;
+                    case "actualizar":
+                        $resultado = Cart::actualizarCantidad($usercod, $productId, $cantidad, $anon);
+                        break;
+                    case "eliminar":
+                        $resultado = Cart::eliminarProducto($usercod, $productId, $anon);
+                        break;
                 }
             }
 
@@ -78,40 +57,58 @@ class Carretilla extends PublicController
             );
         }
 
-        $viewData = array();
-        $viewData["productos"] = Cart::getCarretilla($usercod, $anon);
-        $viewData["total"] = number_format(
-            Cart::getTotalCarretilla($usercod, $anon), 2
-        );
-        $viewData["hayProductos"] = count($viewData["productos"]) > 0;
-        $viewData["xsrf"] = $_SESSION["cart_xsrf"];
-        $viewData["puedeComprar"] = !$anon
-            && Security::isInRol($usercod, "CLIENTE");
+        $token = $this->generarXsfToken();
 
-        foreach ($viewData["productos"] as &$producto) {
-            $producto["xsrf"] = $_SESSION["cart_xsrf"];
-            $producto["productName"] = htmlspecialchars(
-                $producto["productName"], ENT_QUOTES, "UTF-8"
-            );
+        $productos = array();
+        foreach (Cart::getCarretilla($usercod, $anon) as $producto) {
+            $producto["xsftoken"] = $token;
+            $producto["productName"] = htmlspecialchars($producto["productName"], ENT_QUOTES, "UTF-8");
             $producto["crrprc"] = number_format($producto["crrprc"], 2);
             $producto["subtotal"] = number_format($producto["subtotal"], 2);
+            $productos[] = $producto;
         }
 
-        unset($producto);
-
-        // Obtener los productos disponibles
-        $viewData["productosDisponibles"] = array();
-
+        $disponibles = array();
         foreach (Cart::getProductosDisponibles() as $producto) {
             if ($producto["productStock"] > 0) {
-                $producto["productName"] = htmlspecialchars(
-                    $producto["productName"], ENT_QUOTES, "UTF-8"
-                );
-                $viewData["productosDisponibles"][] = $producto;
+                $producto["productName"] = htmlspecialchars($producto["productName"], ENT_QUOTES, "UTF-8");
+                $disponibles[] = $producto;
             }
         }
 
+        $viewData = array();
+        $viewData["productos"] = $productos;
+        $viewData["hayProductos"] = count($productos) > 0;
+        $viewData["total"] = number_format(Cart::getTotalCarretilla($usercod, $anon), 2);
+        $viewData["xsftoken"] = $token;
+        $viewData["puedeComprar"] = !$anon && Security::isInRol($usercod, "CLIENTE");
+        $viewData["productosDisponibles"] = $disponibles;
+
         Site::addLink("public/css/checkout.css?v=3");
         Renderer::render("checkout/carretilla", $viewData);
+    }
+
+    private function generarXsfToken()
+    {
+        $token = hash("sha256", time() . rand(1, 99999) . CARRETILLA_XSF_SEED);
+        $_SESSION["CART_XSF_T"] = $token;
+        return $token;
+    }
+
+    private function validateXsfToken($token)
+    {
+        if (isset($_SESSION["CART_XSF_T"])) {
+            if ($token !== $_SESSION["CART_XSF_T"]) {
+                Site::redirectToWithMsg(
+                    "index.php?page=Checkout_Carretilla",
+                    "Algo no esta bien, intente nuevamente!"
+                );
+            }
+        } else {
+            Site::redirectToWithMsg(
+                "index.php?page=Checkout_Carretilla",
+                "Algo no esta bien, intente nuevamente!"
+            );
+        }
     }
 }
