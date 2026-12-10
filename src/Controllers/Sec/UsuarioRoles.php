@@ -44,16 +44,16 @@ class UsuarioRoles extends PrivateController
                 } elseif ($accion === "asignar" || $accion === "activar") {
                     $res = DaoSecurity::assignRolToUser($this->usercod, $rolescod, Estados::ACTIVO);
                     if ($res !== false && $res >= 0) {
-                        $this->mensaje = "Rol '{$rolescod}' asignado/activado correctamente al usuario #{$this->usercod}.";
+                        $this->mensaje = "Rol asignado al usuario.";
                     } else {
-                        $this->error = "La base de datos rechazó la asignación del rol '{$rolescod}' (resultado: " . var_export($res, true) . ").";
+                        $this->error = "No se pudo asignar el rol.";
                     }
                 } elseif ($accion === "inactivar") {
                     $res = DaoSecurity::removeRolFromUser($this->usercod, $rolescod);
                     if ($res !== false && $res >= 0) {
-                        $this->mensaje = "Rol '{$rolescod}' inactivado correctamente al usuario #{$this->usercod}.";
+                        $this->mensaje = "Rol inactivado.";
                     } else {
-                        $this->error = "La base de datos rechazó la inactivación del rol '{$rolescod}'.";
+                        $this->error = "No se pudo inactivar el rol.";
                     }
                 }
             }
@@ -68,23 +68,21 @@ class UsuarioRoles extends PrivateController
                     $this->rolesAsignados = DaoSecurity::getRolesUsuarioConEstado($this->usercod);
                     $this->rolesDisponibles = DaoSecurity::getUnAssignedRoles($this->usercod);
 
-                    foreach ($this->rolesAsignados as &$rolAsig) {
-                        $rolAsig["usercod"] = $this->usercod;
+                    foreach ($this->rolesAsignados as $i => $rolAsig) {
+                        $this->rolesAsignados[$i]["usercod"] = $this->usercod;
                     }
-                    unset($rolAsig);
 
-                    foreach ($this->rolesDisponibles as &$rolDisp) {
-                        $rolDisp["usercod"] = $this->usercod;
+                    foreach ($this->rolesDisponibles as $i => $rolDisp) {
+                        $this->rolesDisponibles[$i]["usercod"] = $this->usercod;
                     }
-                    unset($rolDisp);
 
                     $this->hasRolesDisponibles = count($this->rolesDisponibles) > 0;
                 } else {
                     $this->error = "El usuario #{$this->usercod} no existe.";
                 }
             }
-        } catch (\Throwable $ex) {
-            $this->error = "Error técnico: " . $ex->getMessage();
+        } catch (\Exception $ex) {
+            $this->error = "Algo no esta bien, intente nuevamente!";
         }
 
         Renderer::render("security/usuarioroles", get_object_vars($this));

@@ -41,6 +41,10 @@ class Productos extends PrivateController
             "productos" => $productos,
             "search" => htmlspecialchars($search, ENT_QUOTES, "UTF-8"),
             "total" => $total,
+            "read" => $this->isFeatureAutorized("Controllers\\Productos\\Producto"),
+            "create" => $this->isFeatureAutorized("PRD_CREAR"),
+            "update" => $this->isFeatureAutorized("PRD_EDITAR"),
+            "delete" => $this->isFeatureAutorized("PRD_ELIMINAR"),
             "pagination" => Paging::getPagination(
                 $total,
                 $itemsPerPage,

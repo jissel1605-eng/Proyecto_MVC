@@ -3,7 +3,7 @@
 
     <form method="post" action="index.php?page=Checkout_Carretilla">
 
-        <input type="hidden" name="xsrf" value="{{xsrf}}" />
+        <input type="hidden" name="xsftoken" value="{{xsftoken}}" />
 
         <label>Producto:</label>
 
@@ -52,8 +52,8 @@
                         <form method="post"
                             action="index.php?page=Checkout_Carretilla">
 
-                            <input type="hidden" name="xsrf"
-                                value="{{xsrf}}" />
+                            <input type="hidden" name="xsftoken"
+                                value="{{xsftoken}}" />
 
                             <input type="hidden" name="productId"
                                 value="{{productId}}" />
@@ -91,7 +91,7 @@
         {{if hayProductos}}
             {{if puedeComprar}}
             <form method="post" action="index.php?page=Checkout_Checkout">
-                <input type="hidden" name="xsrf" value="{{xsrf}}" />
+                <input type="hidden" name="xsftoken" value="{{xsftoken}}" />
                 <button class="primary" type="submit">Confirmar compra</button>
             </form>
             {{endif puedeComprar}}

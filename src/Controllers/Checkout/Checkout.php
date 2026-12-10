@@ -5,10 +5,9 @@ namespace Controllers\Checkout;
 use Controllers\PrivateController;
 use Controllers\PrivateNoAuthException;
 use Dao\Cart\Cart;
-use Dao\Transacciones\Transacciones;
+use Utilities\Context;
 use Utilities\Security;
 use Utilities\Site;
-use Views\Renderer;
 
 class Checkout extends PrivateController
 {
@@ -23,65 +22,73 @@ class Checkout extends PrivateController
             Site::redirectTo("index.php?page=Checkout_Carretilla");
         }
 
-        $token = isset($_POST["xsrf"]) && is_string($_POST["xsrf"])
-            ? $_POST["xsrf"]
-            : "";
-        if (
-            empty($_SESSION["cart_xsrf"])
-            || !hash_equals($_SESSION["cart_xsrf"], $token)
-        ) {
+        $this->validateXsfToken($_POST["xsftoken"] ?? "");
+
+        $productos = Cart::getCarretilla($usercod, false);
+        if (count($productos) === 0) {
             Site::redirectToWithMsg(
                 "index.php?page=Checkout_Carretilla",
-                "La sesión del formulario venció. Intenta de nuevo."
+                "La carretilla está vacía."
             );
         }
+
+        // Las direcciones de regreso usan el BASE_DIR de parameters.env
+        $urlSitio = "http://localhost" . Context::getContextByKey("BASE_DIR");
 
         try {
-           // $purchase = Transacciones::completarCompraSimulada($usercod);
-           $productos = Cart::getCarretilla($usercod, false);
-           $PayPalOrder = new \Utilities\Paypal\PayPalOrder(
+            $PayPalOrder = new \Utilities\Paypal\PayPalOrder(
                 "test" . (time() - 10000000),
-                "http://localhost:80/Proyecto_MVC/index.php?page=Checkout_Error",
-                "http://localhost:80/Proyecto_MVC/index.php?page=Checkout_Accept"
+                $urlSitio . "index.php?page=Checkout_Error",
+                $urlSitio . "index.php?page=Checkout_Accept"
             );
             foreach ($productos as $producto) {
-                    $PayPalOrder->addItem(
-                        $producto["productName"],
-                        $producto["productName"],
-                        $producto["productId"],
-                        $producto["crrprc"],
-                        0,
-                        $producto["crrctd"],
-                        "PHYSICAL_GOODS"
-                    );
-                }
-                $PayPalRestApi = new \Utilities\PayPal\PayPalRestApi(
-                    \Utilities\Context::getContextByKey("PAYPAL_CLIENT_ID"),
-                    \Utilities\Context::getContextByKey("PAYPAL_CLIENT_SECRET")
+                $PayPalOrder->addItem(
+                    $producto["productName"],
+                    $producto["productName"],
+                    $producto["productId"],
+                    $producto["crrprc"],
+                    0,
+                    $producto["crrctd"],
+                    "PHYSICAL_GOODS"
                 );
+            }
+            $PayPalRestApi = new \Utilities\PayPal\PayPalRestApi(
+                Context::getContextByKey("PAYPAL_CLIENT_ID"),
+                Context::getContextByKey("PAYPAL_CLIENT_SECRET")
+            );
+            $PayPalRestApi->getAccessToken();
+            $response = $PayPalRestApi->createOrder($PayPalOrder);
 
-                $PayPalRestApi->getAccessToken();
+            $_SESSION["orderid"] = $response->id;
+            $_SESSION["checkout_usercod"] = $usercod;
 
-                $response = $PayPalRestApi->createOrder($PayPalOrder);
-                $_SESSION["orderid"] = $response->id;
-                $_SESSION["checkout_usercod"] = $usercod;
-
-                foreach ($response->links as $link) {
-                    if ($link->rel == "approve") {
-                        Site::redirectTo($link->href);
-                    }
+            foreach ($response->links as $link) {
+                if ($link->rel == "approve") {
+                    Site::redirectTo($link->href);
                 }
-        } catch (\RuntimeException $ex) {
+            }
+        } catch (\Exception $ex) {
             Site::redirectToWithMsg(
                 "index.php?page=Checkout_Carretilla",
-                $ex->getMessage()
+                "No se pudo conectar con PayPal. Intente nuevamente."
             );
         }
+    }
 
-        Site::addLink("public/css/checkout.css");
-       /* Renderer::render("checkout/resultado", array(
-            "total" => number_format($purchase["total"], 2),
-            "reference" => htmlspecialchars($purchase["reference"], ENT_QUOTES, "UTF-8")
-        ));*/
+    private function validateXsfToken($token)
+    {
+        if (isset($_SESSION["CART_XSF_T"])) {
+            if ($token !== $_SESSION["CART_XSF_T"]) {
+                Site::redirectToWithMsg(
+                    "index.php?page=Checkout_Carretilla",
+                    "Algo no esta bien, intente nuevamente!"
+                );
+            }
+        } else {
+            Site::redirectToWithMsg(
+                "index.php?page=Checkout_Carretilla",
+                "Algo no esta bien, intente nuevamente!"
+            );
+        }
     }
 }

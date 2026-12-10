@@ -3,49 +3,49 @@
     {
       "id": "Menu_SignIn",
       "nav_url": "index.php?page=Sec_Login",
-      "nav_label": "<i class=\"fas fa-sign-in-alt\"></i>&nbsp;Iniciar Sesión"
+      "nav_label": "<i class=\"fas fa-fw fa-sign-in-alt\"></i>&nbsp;Iniciar sesión"
     },
     {
       "id": "Menu_SignUp",
       "nav_url": "index.php?page=Sec_Register",
-      "nav_label": "<i class=\"fas fa-sign-in-alt\"></i>&nbsp;Crear Cuenta"
+      "nav_label": "<i class=\"fas fa-fw fa-user-plus\"></i>&nbsp;Crear cuenta"
     }
   ],
   "private": [
     {
       "id": "Menu_Catalogo",
       "nav_url": "index.php?page=Checkout_Catalogo",
-      "nav_label": "Catálogo de Productos"
+      "nav_label": "<i class=\"fas fa-fw fa-leaf\"></i>&nbsp;Catálogo"
     },
     {
       "id": "Menu_PaymentCheckout",
       "nav_url": "index.php?page=Checkout_Carretilla",
-      "nav_label": "Carretilla de Compra"
+      "nav_label": "<i class=\"fas fa-fw fa-shopping-cart\"></i>&nbsp;Carretilla"
     },
     {
       "id": "Menu_Productos",
       "nav_url": "index.php?page=Productos_Productos",
-      "nav_label": "Gestión de Productos"
+      "nav_label": "<i class=\"fas fa-fw fa-boxes\"></i>&nbsp;Gestión de productos"
     },
     {
       "id": "Menu_Transacciones_Historial",
       "nav_url": "index.php?page=Transacciones_Historial",
-      "nav_label": "Historial de Transacciones"
+      "nav_label": "<i class=\"fas fa-fw fa-receipt\"></i>&nbsp;Historial de compras"
     },
     {
       "id": "Menu_Sec_UsuarioRoles",
       "nav_url": "index.php?page=Sec_UsuarioRoles",
-      "nav_label": "Roles por Usuario"
+      "nav_label": "<i class=\"fas fa-fw fa-user-tag\"></i>&nbsp;Roles por usuario"
     },
     {
       "id": "Menu_Sec_RolFunciones",
       "nav_url": "index.php?page=Sec_RolFunciones",
-      "nav_label": "Funciones por Rol"
+      "nav_label": "<i class=\"fas fa-fw fa-key\"></i>&nbsp;Funciones por rol"
     },
     {
       "id": "Menu_Sec_OperadorCrear",
       "nav_url": "index.php?page=Sec_OperadorCrear",
-      "nav_label": "Nuevo Usuario"
+      "nav_label": "<i class=\"fas fa-fw fa-user-plus\"></i>&nbsp;Nuevo usuario"
     }
   ]
 }

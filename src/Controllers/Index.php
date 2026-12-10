@@ -65,7 +65,21 @@ class Index extends PublicController
             return;
         }
 
+        $destacados = array();
+        foreach (\Dao\Products\Products::getCatalogo("", 0) as $producto) {
+            if (count($destacados) < 4) {
+                $destacados[] = array(
+                    "productName" => htmlspecialchars($producto["productName"], ENT_QUOTES, "UTF-8"),
+                    "categoryName" => htmlspecialchars($producto["categoryName"], ENT_QUOTES, "UTF-8"),
+                    "productPrice" => number_format($producto["productPrice"], 2),
+                    "productImgUrl" => htmlspecialchars($producto["productImgUrl"] ?? "", ENT_QUOTES, "UTF-8")
+                );
+            }
+        }
+
         $viewData = array();
+        $viewData["destacados"] = $destacados;
+        \Utilities\Site::addLink("public/css/landing.css");
         \Views\Renderer::render("index", $viewData);
     }
 }

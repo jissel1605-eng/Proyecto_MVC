@@ -129,8 +129,8 @@ class Cart extends \Dao\Table
 
     private static function guardarCantidad($usercod, $productId, $cantidad, $agregar, $anon)
     {
-        $cantidad = filter_var($cantidad, FILTER_VALIDATE_INT);
-        if ($cantidad === false || $cantidad <= 0 || !$usercod) {
+        $cantidad = intval($cantidad);
+        if ($cantidad <= 0 || !$usercod) {
             return false;
         }
         $tabla = $anon ? "carretillaanon" : "carretilla";

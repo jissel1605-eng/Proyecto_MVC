@@ -1,0 +1,207 @@
+/* Colores 
+
+   Verde oliva:  #536744   
+   Verde oscuro: #3e5032   
+   Verde noche: #283522
+   Verde suave:  #edf0e7   
+   Crema:        #f5f4ef   
+   Borde:       #e4e1d7
+   Dorado:       #b19557   
+   Texto:        #333333   
+   Texto suave: #666b5d
+   Alerta:       #9c3d32 */
+
+/*GENERAL*/
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background-color: #f5f4ef;
+  color: #333;
+}
+
+button, input, select, textarea {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+h1, h2, h3 {
+  color: #283522;
+}
+
+h1 {
+  font-size: 1.4rem;
+}
+
+main {
+  padding: 1rem 0.5rem;
+}
+
+/*HEADER Y MENU*/
+header, header nav, footer {
+  background-color: #283522;
+}
+
+header {
+  border-bottom: 3px solid #b19557;
+}
+
+header h1 {
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+header .username {
+  font-size: 0.9rem;
+}
+
+header nav ul, header ul li {
+  border-color: #3e5032;
+}
+
+header ul li a:hover {
+  background-color: #536744;
+}
+
+/*FOOTER*/
+footer {
+  color: #e4e1d7;
+  font-size: 0.9rem;
+}
+
+/*TARJETAS*/
+.depth-1 {
+  background-color: #fff;
+  border: 1px solid #e4e1d7;
+  border-radius: 8px;
+  box-shadow: 1px 1px 3px #e4e1d7;
+}
+
+/*FORMULARIOS*/
+label {
+  color: #283522;
+}
+
+input, textarea, select {
+  background-color: #fff;
+  border: 1px solid #e4e1d7;
+  border-radius: 6px;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #536744;
+}
+
+/*BOTONES*/
+button {
+  background-color: #666b5d;
+  border: 2px solid #666b5d;
+  border-radius: 6px;
+}
+
+button:hover {
+  background-color: #283522;
+  border-color: #283522;
+  box-shadow: none;
+}
+
+button.primary {
+  background-color: #536744;
+  border-color: #536744;
+  color: #fff;
+}
+
+button.primary:hover {
+  background-color: #3e5032;
+  border-color: #3e5032;
+}
+
+/*LINKS Y MENSAJES*/
+a.link, a.link:visited {
+  color: #536744;
+  font-weight: bold;
+}
+
+a.link:hover {
+  color: #3e5032;
+}
+
+.error {
+  color: #9c3d32;
+}
+
+.mensaje-ok, .mensaje-error {
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.mensaje-ok {
+  background-color: #edf0e7;
+  color: #3e5032;
+}
+
+.mensaje-error {
+  background-color: #fef2f2;
+  color: #9c3d32;
+}
+
+/*TABLAS (WWList)*/
+.WWList {
+  overflow-x: auto;
+  background-color: #fff;
+  border: 1px solid #e4e1d7;
+  border-radius: 8px;
+}
+
+.WWList table {
+  border-collapse: collapse;
+}
+
+.WWList table thead {
+  background-color: #536744;
+}
+
+.WWList table thead th {
+  text-align: left;
+}
+
+.WWList table tbody tr:hover {
+  background-color: #edf0e7;
+}
+
+.WWList table tbody td {
+  border-bottom: 1px solid #e4e1d7;
+}
+
+.WWList table tbody td a, .WWList table tbody td a:visited {
+  color: #536744;
+}
+
+table a.btn {
+  background-color: #536744;
+  border-color: #536744;
+  color: #fff;
+}
+
+table a.btn:hover {
+  background-color: #3e5032;
+}
+
+/*TABLET*/
+@media (min-width: 768px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  main {
+    padding: 1.5rem 2rem;
+  }
+}
+
+/*COMPUTADORA*/
+@media (min-width: 1024px) {
+  main {
+    padding: 2rem 4rem;
+  }
+}

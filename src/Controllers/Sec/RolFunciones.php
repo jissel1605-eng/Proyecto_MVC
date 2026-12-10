@@ -42,16 +42,16 @@ class RolFunciones extends PrivateController
                 } elseif ($accion === "asignar" || $accion === "activar") {
                     $res = DaoSecurity::assignFeatureToRol($this->rolescod, $fncod, Estados::ACTIVO);
                     if ($res !== false && $res >= 0) {
-                        $this->mensaje = "Función '{$fncod}' asignada/activada al rol '{$this->rolescod}'.";
+                        $this->mensaje = "Función asignada al rol.";
                     } else {
-                        $this->error = "La base de datos rechazó asignar la función '{$fncod}'.";
+                        $this->error = "No se pudo asignar la función.";
                     }
                 } elseif ($accion === "inactivar") {
                     $res = DaoSecurity::removeFeatureFromRol($fncod, $this->rolescod);
                     if ($res !== false && $res >= 0) {
-                        $this->mensaje = "Función '{$fncod}' inactivada para el rol '{$this->rolescod}'.";
+                        $this->mensaje = "Función inactivada.";
                     } else {
-                        $this->error = "La base de datos rechazó inactivar la función '{$fncod}'.";
+                        $this->error = "No se pudo inactivar la función.";
                     }
                 }
             }
@@ -65,23 +65,21 @@ class RolFunciones extends PrivateController
                     $this->funcionesAsignadas = DaoSecurity::getFuncionesRolConEstado($this->rolescod);
                     $this->funcionesDisponibles = DaoSecurity::getUnAssignedFeatures($this->rolescod);
 
-                    foreach ($this->funcionesAsignadas as &$fnAsig) {
-                        $fnAsig["rolescod"] = $this->rolescod;
+                    foreach ($this->funcionesAsignadas as $i => $fnAsig) {
+                        $this->funcionesAsignadas[$i]["rolescod"] = $this->rolescod;
                     }
-                    unset($fnAsig);
 
-                    foreach ($this->funcionesDisponibles as &$fnDisp) {
-                        $fnDisp["rolescod"] = $this->rolescod;
+                    foreach ($this->funcionesDisponibles as $i => $fnDisp) {
+                        $this->funcionesDisponibles[$i]["rolescod"] = $this->rolescod;
                     }
-                    unset($fnDisp);
 
                     $this->hasFuncionesDisponibles = count($this->funcionesDisponibles) > 0;
                 } else {
                     $this->error = "El rol '{$this->rolescod}' no existe.";
                 }
             }
-        } catch (\Throwable $ex) {
-            $this->error = "Error técnico: " . $ex->getMessage();
+        } catch (\Exception $ex) {
+            $this->error = "Algo no esta bien, intente nuevamente!";
         }
 
         Renderer::render("security/rolfunciones", get_object_vars($this));

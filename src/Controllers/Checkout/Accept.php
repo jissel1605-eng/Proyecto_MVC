@@ -80,6 +80,7 @@ class Accept extends PublicController
             $dataview["orderjson"] = "No Order Available!!!";
         }
 
+        \Utilities\Site::addLink("public/css/paypal.css");
         \Views\Renderer::render(
             "paypal/accept",
             $dataview
